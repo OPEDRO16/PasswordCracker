@@ -1,0 +1,1 @@
+public record WorkTask(long Start, long End);
