@@ -1,3 +1,4 @@
+/*namespace PasswordCracker_CSharp;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -114,4 +115,4 @@ class MasterWorkerMain
             }    
         }
     }
-}
+}*/
