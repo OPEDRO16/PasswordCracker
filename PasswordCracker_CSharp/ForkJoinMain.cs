@@ -1,17 +1,21 @@
 ﻿namespace PasswordCracker_CSharp;
+
 using System;
 using System.Diagnostics;
-using System.Linq;
 using System.Security.Cryptography;
-using System.Text;
 using System.Threading.Tasks;
 
 public class ForkJoinMain
 {
     private const long THRESHOLD = 20_000;
-    private static volatile bool found = false;
+    public static volatile bool found = false;
 
-    static void Main()
+    public static void Main(string[]? args = null)
+    {
+        Run();
+    }
+
+    public static void Run()
     {
         string targetPassword = "code";
         using SHA256 sha256 = SHA256.Create();
@@ -25,11 +29,11 @@ public class ForkJoinMain
         int warmupRuns = 5;
         long[] executionTimes = new long[repetitions];
         
-        Console.WriteLine($"A iniciar benchmark Fork/Join em C# ({Environment.ProcessorCount} threads)");
+        Console.WriteLine($"A iniciar benchmark Fork/Join em C# ({Environment.ProcessorCount} threads)...");
 
         for (int i = 0; i < warmupRuns + repetitions; i++)
         {
-            found = false;
+            found = false; // Reset uniforme da flag de cancelamento
             Stopwatch sw = Stopwatch.StartNew();
             bool result = RunForkJoin(0, totalCombinations, targetHash, length, activeCharset);
             sw.Stop();
@@ -48,25 +52,27 @@ public class ForkJoinMain
         Array.Sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
         Console.WriteLine("\n--- RESULTADO C# FORK/JOIN ---");
-        Console.WriteLine($"Tempo médio (ns): {medianTime}");
-        Console.WriteLine($"Tempo médio (ms): {medianTime/1_000_000.0}");
+        Console.WriteLine($"Tempo Mediano (ns): {medianTime}");
+        Console.WriteLine($"Tempo Mediano (ms): {medianTime / 1_000_000.0}");
     }
 
     private static bool RunForkJoin(long start, long end, byte[] targetHash, int length, string charset)
     {
-        if (found) return true;
+        // Checkpoint 1: Se já foi encontrado por outra branch, abortar imediatamente
+        if (found) return false;
         
-        //caso base
+        // Caso base: trabalho pequeno o suficiente para computação direta
         if ((end - start) <= THRESHOLD)
         {
             using SHA256 sha256 = SHA256.Create();
             for (long i = start; i < end; i++)
             {
-                if (found) return true;
+                // Checkpoint 2: Dentro do ciclo de hash
+                if (found) return false;
 
                 string candidate = Hasher.IndexToString(i, length, charset);
                 byte[] hash = Hasher.HashSHA256(candidate, sha256);
-                if (Enumerable.SequenceEqual(hash, targetHash))
+                if (hash.AsSpan().SequenceEqual(targetHash))
                 {
                     found = true;
                     return true;
@@ -75,15 +81,16 @@ public class ForkJoinMain
             return false;
         }
         
-        //Fork
+        // Checkpoint 3: Divisão recursiva
         long mid = start + (end - start) / 2;
         bool leftResult = false;
         bool rightResult = false;
 
         Parallel.Invoke(
-            () => leftResult = RunForkJoin(start, mid, targetHash, length, charset),
-            () => rightResult = RunForkJoin(mid, end, targetHash, length, charset)
+            () => { if (!found) leftResult = RunForkJoin(start, mid, targetHash, length, charset); },
+            () => { if (!found) rightResult = RunForkJoin(mid, end, targetHash, length, charset); }
         );
+
         return leftResult || rightResult;
     }
 }

@@ -6,12 +6,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MasterWorkerMain {
-    public record Task(long start, long end){}
+    public record Task(long start, long end) {}
 
-    public static final Task POISON_PILL = new Task(-1,-1);
+    public static final Task POISON_PILL = new Task(-1, -1);
     public static final AtomicBoolean found = new AtomicBoolean(false);
 
     public static void main(String[] args) throws Exception {
@@ -21,35 +22,35 @@ public class MasterWorkerMain {
 
         String activeCharset = Hasher.CHARSET_BASIC;
         int length = 4;
-        long totalCombinations = (long) Math.pow(activeCharset.length(),length);
+        long totalCombinations = (long) Math.pow(activeCharset.length(), length);
 
-        int numWorkers = Runtime.getRuntime().availableProcessors(); //nº de cores da maquina
-        long chunkSize = 50_000; //Tamanho bloco de pesquisa
+        int numWorkers = Runtime.getRuntime().availableProcessors(); // nº de cores/threads da máquina
+        long chunkSize = 50_000; // Tamanho do bloco de pesquisa
 
         int repetitions = 30;
         int warmupRuns = 5;
         long[] executionTimes = new long[repetitions];
 
-        System.out.println("A iniciar benchmark Master/Worker em java (" + numWorkers + " workers)...");
+        System.out.println("A iniciar benchmark Master/Worker em Java (" + numWorkers + " workers)...");
 
-        for(int i = 0;  i < warmupRuns + repetitions; i++){
-            found.set(false);
+        for (int i = 0; i < warmupRuns + repetitions; i++) {
+            found.set(false); // Reset uniforme da flag de cancelamento
             long startTime = System.nanoTime();
             runMasterWorker(targetHash, length, activeCharset, totalCombinations, numWorkers, chunkSize);
             long endTime = System.nanoTime();
 
             if (i >= warmupRuns) {
-                executionTimes[i-warmupRuns] = endTime - startTime;
+                executionTimes[i - warmupRuns] = endTime - startTime;
             } else {
                 System.out.println("Warm-up run " + (i + 1) + " descartada.");
             }
         }
 
         Arrays.sort(executionTimes);
-        long medianTime = executionTimes[repetitions/2];
+        long medianTime = executionTimes[repetitions / 2];
         System.out.println("\n--- RESULTADO JAVA MASTER/WORKER ---");
-        System.out.println("Tempo em média (ns): " + medianTime);
-        System.out.println("Tempo em média (ms): " + (medianTime/1_000_000.0));
+        System.out.println("Tempo Mediano (ns): " + medianTime);
+        System.out.println("Tempo Mediano (ms): " + (medianTime / 1_000_000.0));
     }
 
     private static void runMasterWorker(byte[] targetHash, int length, String charset, long totalCombinations,
@@ -58,26 +59,31 @@ public class MasterWorkerMain {
         BlockingQueue<Task> taskQueue = new LinkedBlockingDeque<>(100);
         List<Thread> workerThreads = new ArrayList<>();
 
-        //arrancar workers
+        // Arrancar workers
         for (int i = 0; i < numWorkers; i++) {
             Thread worker = new Thread(new Worker(taskQueue, targetHash, length, charset));
             workerThreads.add(worker);
             worker.start();
         }
 
-        //Master: dividir e distribuir tarefas pela fila
+        // Master: dividir e distribuir tarefas pela fila com verificação de cancelamento
         for (long start = 0; start < totalCombinations; start += chunkSize) {
             if (found.get()) break;
             long end = Math.min(start + chunkSize, totalCombinations);
-            taskQueue.put(new Task(start,end));
+            Task task = new Task(start, end);
+            while (!found.get()) {
+                if (taskQueue.offer(task, 5, TimeUnit.MILLISECONDS)) {
+                    break;
+                }
+            }
         }
 
-        //Poison Pill para cada worker
+        // Poison Pill para cada worker
         for (int i = 0; i < numWorkers; i++) {
-            taskQueue.put(POISON_PILL);
+            taskQueue.offer(POISON_PILL, 10, TimeUnit.MILLISECONDS);
         }
 
-        //Aguardar conclusao de todos
+        // Aguardar conclusão de todos os workers
         for (Thread thread : workerThreads) {
             thread.join();
         }
@@ -89,7 +95,7 @@ public class MasterWorkerMain {
         private final int length;
         private final String charset;
 
-        public Worker(BlockingQueue<Task> queue, byte[] targetHash, int length, String charset){
+        public Worker(BlockingQueue<Task> queue, byte[] targetHash, int length, String charset) {
             this.queue = queue;
             this.targetHash = targetHash;
             this.length = length;
@@ -97,23 +103,27 @@ public class MasterWorkerMain {
         }
 
         @Override
-        public void run(){
+        public void run() {
             try {
                 MessageDigest md = MessageDigest.getInstance("SHA-256");
-                while (true){
-                    if (found.get()) break;
+                while (!found.get()) {
+                    Task task = queue.poll(10, TimeUnit.MILLISECONDS);
+                    if (task == null) {
+                        if (found.get()) break;
+                        continue;
+                    }
 
-                    Task task = queue.take();
-                    if (task.start() == -1 && task.end() == -1){ //Poison Pill
+                    if (task.start() == -1 && task.end() == -1) { // Poison Pill
                         break;
                     }
 
-                    //processar bloco
+                    // Processar bloco
                     for (long i = task.start(); i < task.end(); i++) {
+                        // Checkpoint dentro do ciclo
                         if (found.get()) break;
 
                         String candidate = Hasher.indexToString(i, length, charset);
-                        if (Arrays.equals(Hasher.hashSHA256(candidate,md),targetHash)) {
+                        if (Arrays.equals(Hasher.hashSHA256(candidate, md), targetHash)) {
                             found.set(true);
                             break;
                         }

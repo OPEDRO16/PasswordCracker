@@ -4,9 +4,11 @@ import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.RecursiveTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ForkJoinMain {
     private static final long THRESHOLD = 20_000;
+    public static final AtomicBoolean found = new AtomicBoolean(false);
 
     static class CrackTask extends RecursiveTask<Boolean> {
         private final long start;
@@ -24,14 +26,25 @@ public class ForkJoinMain {
         }
 
         @Override
-        protected Boolean compute(){
-            //Caso Base: trabalho pequeno e suf para uma computação direta
-            if ((end - start) <= THRESHOLD ) {
+        protected Boolean compute() {
+            // Checkpoint 1: Se outra tarefa já encontrou, abortar imediatamente
+            if (found.get()) {
+                return false;
+            }
+
+            // Caso Base: trabalho pequeno o suficiente para computação direta
+            if ((end - start) <= THRESHOLD) {
                 try {
                     MessageDigest md = MessageDigest.getInstance("SHA-256");
-                    for (long i = start; i < end; i++){
-                        String candidate = Hasher.indexToString(i,length,charset);
+                    for (long i = start; i < end; i++) {
+                        // Checkpoint 2: Dentro do ciclo de hash
+                        if (found.get()) {
+                            return false;
+                        }
+
+                        String candidate = Hasher.indexToString(i, length, charset);
                         if (Arrays.equals(Hasher.hashSHA256(candidate, md), targetHash)) {
+                            found.set(true);
                             return true;
                         }
                     }
@@ -41,14 +54,28 @@ public class ForkJoinMain {
                 return false;
             }
 
-            //Fork
-            long mid = start + (end - start)/2;
+            // Checkpoint 3: Divisão recursiva
+            long mid = start + (end - start) / 2;
             CrackTask leftTask = new CrackTask(start, mid, targetHash, length, charset);
             CrackTask rightTask = new CrackTask(mid, end, targetHash, length, charset);
 
             leftTask.fork();
-            boolean rightResult = rightTask.compute();
-            boolean leftResult = leftTask.join();
+
+            boolean rightResult = false;
+            if (!found.get()) {
+                rightResult = rightTask.compute();
+            }
+
+            if (found.get()) {
+                leftTask.cancel(true);
+            }
+
+            boolean leftResult = false;
+            try {
+                leftResult = leftTask.join();
+            } catch (Exception ignored) {
+                // CancellationException caso a leftTask tenha sido cancelada
+            }
 
             return leftResult || rightResult;
         }
@@ -67,28 +94,29 @@ public class ForkJoinMain {
         int warmupRuns = 5;
         long[] executionTimes = new long[repetitions];
 
-        ForkJoinPool pool = ForkJoinPool.commonPool();
+        int numWorkers = Runtime.getRuntime().availableProcessors();
+        ForkJoinPool pool = new ForkJoinPool(numWorkers);
 
         System.out.println("A iniciar benchmark Fork/Join em Java (" + pool.getParallelism() + " threads na pool)...");
 
         for (int i = 0; i < warmupRuns + repetitions; i++) {
+            found.set(false); // Reset uniforme da flag de cancelamento
             long startTime = System.nanoTime();
             CrackTask mainTask = new CrackTask(0, totalCombinations, targetHash, length, activeCharset);
-            boolean found = pool.invoke(mainTask);
-
+            boolean isFound = pool.invoke(mainTask);
             long endTime = System.nanoTime();
 
             if (i >= warmupRuns) {
                 executionTimes[i - warmupRuns] = endTime - startTime;
             } else {
-                System.out.println("Warm-up run " + (i+1) + " descartada.");
+                System.out.println("Warm-up run " + (i + 1) + " descartada.");
             }
         }
 
         Arrays.sort(executionTimes);
-        long medianTime = executionTimes[repetitions/2];
-        System.out.println("\n--- Resultado Java Fork/Join ---");
+        long medianTime = executionTimes[repetitions / 2];
+        System.out.println("\n--- RESULTADO JAVA FORK/JOIN ---");
         System.out.println("Tempo Mediano (ns): " + medianTime);
-        System.out.println("Tempo Mediano (ms): " + (medianTime/1_000_000.0));
+        System.out.println("Tempo Mediano (ms): " + (medianTime / 1_000_000.0));
     }
 }
