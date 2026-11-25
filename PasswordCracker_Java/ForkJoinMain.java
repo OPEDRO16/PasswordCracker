@@ -1,6 +1,8 @@
 package PasswordCracker_Java;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.RecursiveTask;
@@ -9,6 +11,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ForkJoinMain {
     private static final long THRESHOLD = 20_000;
     public static final AtomicBoolean found = new AtomicBoolean(false);
+
+    private static final ThreadLocal<MessageDigest> THREAD_LOCAL_MD = ThreadLocal.withInitial(() -> {
+        try {
+            return MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
+    });
 
     static class CrackTask extends RecursiveTask<Boolean> {
         private final long start;
@@ -34,22 +44,17 @@ public class ForkJoinMain {
 
             // Caso Base: trabalho pequeno o suficiente para computação direta
             if ((end - start) <= THRESHOLD) {
-                try {
-                    MessageDigest md = MessageDigest.getInstance("SHA-256");
-                    for (long i = start; i < end; i++) {
-                        // Checkpoint 2: Dentro do ciclo de hash
-                        if (found.get()) {
-                            return false;
-                        }
-
-                        String candidate = Hasher.indexToString(i, length, charset);
-                        if (Arrays.equals(Hasher.hashSHA256(candidate, md), targetHash)) {
-                            found.set(true);
-                            return true;
-                        }
+                MessageDigest md = THREAD_LOCAL_MD.get();
+                for (long i = start; i < end; i++) {
+                    if (found.get()) {
+                        return false;
                     }
-                } catch (Exception e) {
-                    return false;
+
+                    String candidate = Hasher.indexToString(i, length, charset);
+                    if (Arrays.equals(Hasher.hashSHA256(candidate, md), targetHash)) {
+                        found.set(true);
+                        return true;
+                    }
                 }
                 return false;
             }
@@ -84,7 +89,7 @@ public class ForkJoinMain {
     public static void main(String[] args) throws Exception {
         String targetPassword = "code";
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        byte[] targetHash = md.digest(targetPassword.getBytes());
+        byte[] targetHash = md.digest(targetPassword.getBytes(StandardCharsets.UTF_8));
 
         String activeCharset = Hasher.CHARSET_BASIC;
         int length = 4;
@@ -97,26 +102,26 @@ public class ForkJoinMain {
         int numWorkers = Runtime.getRuntime().availableProcessors();
         ForkJoinPool pool = new ForkJoinPool(numWorkers);
 
-        System.out.println("A iniciar benchmark Fork/Join em Java (" + pool.getParallelism() + " threads na pool)...");
-
         for (int i = 0; i < warmupRuns + repetitions; i++) {
-            found.set(false); // Reset uniforme da flag de cancelamento
             long startTime = System.nanoTime();
-            CrackTask mainTask = new CrackTask(0, totalCombinations, targetHash, length, activeCharset);
-            boolean isFound = pool.invoke(mainTask);
+            search(targetHash, length, activeCharset, totalCombinations, pool);
             long endTime = System.nanoTime();
 
             if (i >= warmupRuns) {
                 executionTimes[i - warmupRuns] = endTime - startTime;
-            } else {
-                System.out.println("Warm-up run " + (i + 1) + " descartada.");
             }
         }
 
+        pool.shutdown();
         Arrays.sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
-        System.out.println("\n--- RESULTADO JAVA FORK/JOIN ---");
         System.out.println("Tempo Mediano (ns): " + medianTime);
         System.out.println("Tempo Mediano (ms): " + (medianTime / 1_000_000.0));
+    }
+
+    public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations, ForkJoinPool pool) {
+        found.set(false);
+        CrackTask mainTask = new CrackTask(0, totalCombinations, targetHash, length, charset);
+        return pool.invoke(mainTask);
     }
 }

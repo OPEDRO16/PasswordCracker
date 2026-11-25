@@ -12,11 +12,6 @@ public class MasterWorkerMain
     public static readonly WorkTask POISON_PILL = new WorkTask(-1, -1);
     public static volatile bool found = false;
 
-    public static void Main(string[]? args = null)
-    {
-        Run();
-    }
-
     public static void Run()
     {
         string targetPassword = "code";
@@ -38,9 +33,8 @@ public class MasterWorkerMain
 
         for (int i = 0; i < warmupRuns + repetitions; i++)
         {
-            found = false; // Reset uniforme da flag de cancelamento
             Stopwatch sw = Stopwatch.StartNew();
-            RunMasterWorker(targetHash, length, activeCharset, totalCombinations, numWorkers, chunkSize);
+            Search(targetHash, length, activeCharset, totalCombinations, numWorkers, chunkSize);
             sw.Stop();
 
             if (i >= warmupRuns)
@@ -48,24 +42,20 @@ public class MasterWorkerMain
                 long elapsedNs = (long)(sw.ElapsedTicks * (1_000_000_000.0 / Stopwatch.Frequency));
                 executionTimes[i - warmupRuns] = elapsedNs;
             }
-            else
-            {
-                Console.WriteLine($"Warm-up run {i + 1} descartada.");
-            }
         }
 
         Array.Sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
-        Console.WriteLine("\n--- RESULTADO C# MASTER/WORKER ---");
         Console.WriteLine($"Tempo Mediano (ns): {medianTime}");
         Console.WriteLine($"Tempo Mediano (ms): {medianTime / 1_000_000.0}");
     }
 
-    private static void RunMasterWorker(byte[] targetHash, int length, string charset,
+    private static bool Search(byte[] targetHash, int length, string charset,
         long totalCombinations, int numWorkers, long chunkSize)
     {
+        found = false;
         using BlockingCollection<WorkTask> taskQueue = new BlockingCollection<WorkTask>(100);
-        List<Thread> workerThreads = new List<Thread>();
+        List<Thread> workerThreads = new List<Thread>(numWorkers);
         
         // Criar workers
         for (int i = 0; i < numWorkers; i++)
@@ -100,6 +90,8 @@ public class MasterWorkerMain
         {
             thread.Join();
         }
+
+        return found;
     }
 
     private static void WorkerWork(BlockingCollection<WorkTask> queue, byte[] targetHash, int length, string charset)

@@ -1,5 +1,6 @@
 package PasswordCracker_Java;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,7 +19,7 @@ public class MasterWorkerMain {
     public static void main(String[] args) throws Exception {
         String targetPassword = "code";
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        byte[] targetHash = md.digest(targetPassword.getBytes());
+        byte[] targetHash = md.digest(targetPassword.getBytes(StandardCharsets.UTF_8));
 
         String activeCharset = Hasher.CHARSET_BASIC;
         int length = 4;
@@ -34,30 +35,27 @@ public class MasterWorkerMain {
         System.out.println("A iniciar benchmark Master/Worker em Java (" + numWorkers + " workers)...");
 
         for (int i = 0; i < warmupRuns + repetitions; i++) {
-            found.set(false); // Reset uniforme da flag de cancelamento
             long startTime = System.nanoTime();
-            runMasterWorker(targetHash, length, activeCharset, totalCombinations, numWorkers, chunkSize);
+            search(targetHash, length, activeCharset, totalCombinations, numWorkers, chunkSize);
             long endTime = System.nanoTime();
 
             if (i >= warmupRuns) {
                 executionTimes[i - warmupRuns] = endTime - startTime;
-            } else {
-                System.out.println("Warm-up run " + (i + 1) + " descartada.");
             }
         }
 
         Arrays.sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
-        System.out.println("\n--- RESULTADO JAVA MASTER/WORKER ---");
         System.out.println("Tempo Mediano (ns): " + medianTime);
         System.out.println("Tempo Mediano (ms): " + (medianTime / 1_000_000.0));
     }
 
-    private static void runMasterWorker(byte[] targetHash, int length, String charset, long totalCombinations,
+    private static boolean search(byte[] targetHash, int length, String charset, long totalCombinations,
                                         int numWorkers, long chunkSize) throws InterruptedException {
 
+        found.set(false);
         BlockingQueue<Task> taskQueue = new LinkedBlockingDeque<>(100);
-        List<Thread> workerThreads = new ArrayList<>();
+        List<Thread> workerThreads = new ArrayList<>(numWorkers);
 
         // Arrancar workers
         for (int i = 0; i < numWorkers; i++) {
@@ -87,6 +85,8 @@ public class MasterWorkerMain {
         for (Thread thread : workerThreads) {
             thread.join();
         }
+
+        return found.get();
     }
 
     static class Worker implements Runnable {

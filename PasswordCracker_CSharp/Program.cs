@@ -8,6 +8,10 @@ public class Program
     {
         string mode = args.Length > 0 ? args[0].ToLowerInvariant() : "all";
 
+        if (mode.Contains("seq"))
+        {
+            SequentialMain.Run();
+        }
         if (mode.Contains("master"))
         {
             MasterWorkerMain.Run();

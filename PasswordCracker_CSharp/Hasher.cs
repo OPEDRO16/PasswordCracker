@@ -5,7 +5,7 @@ public static class Hasher
 {
     public const string CHARSET_BASIC = "abcdefghijklmnopqrstuvwxyz0123456789";
     public const string CHARSET_MEDIUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    public const string CHARSET_COMPLEX = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
+    public const string CHARSET_COMPLEX = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}|;:',.<>?";
 
     public static string IndexToString(long index, int length, string charset)
     {

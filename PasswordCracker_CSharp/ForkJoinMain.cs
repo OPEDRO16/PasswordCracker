@@ -10,10 +10,7 @@ public class ForkJoinMain
     private const long THRESHOLD = 20_000;
     public static volatile bool found = false;
 
-    public static void Main(string[]? args = null)
-    {
-        Run();
-    }
+    private static readonly ThreadLocal<SHA256> ThreadLocalSha256 = new ThreadLocal<SHA256>(SHA256.Create);
 
     public static void Run()
     {
@@ -33,9 +30,8 @@ public class ForkJoinMain
 
         for (int i = 0; i < warmupRuns + repetitions; i++)
         {
-            found = false; // Reset uniforme da flag de cancelamento
             Stopwatch sw = Stopwatch.StartNew();
-            bool result = RunForkJoin(0, totalCombinations, targetHash, length, activeCharset);
+            Search(targetHash, length, activeCharset, totalCombinations);
             sw.Stop();
 
             if (i >= warmupRuns)
@@ -43,17 +39,18 @@ public class ForkJoinMain
                 long elapsedNS = (long)(sw.ElapsedTicks * (1_000_000_000.0 / Stopwatch.Frequency));
                 executionTimes[i - warmupRuns] = elapsedNS;
             }
-            else
-            {
-                Console.WriteLine($"Warm-up run {i + 1} descartada.");
-            }
         }
         
         Array.Sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
-        Console.WriteLine("\n--- RESULTADO C# FORK/JOIN ---");
         Console.WriteLine($"Tempo Mediano (ns): {medianTime}");
         Console.WriteLine($"Tempo Mediano (ms): {medianTime / 1_000_000.0}");
+    }
+
+    public static bool Search(byte[] targetHash, int length, string charset, long totalCombinations)
+    {
+        found = false;
+        return RunForkJoin(0, totalCombinations, targetHash, length, charset);
     }
 
     private static bool RunForkJoin(long start, long end, byte[] targetHash, int length, string charset)
@@ -64,7 +61,7 @@ public class ForkJoinMain
         // Caso base: trabalho pequeno o suficiente para computação direta
         if ((end - start) <= THRESHOLD)
         {
-            using SHA256 sha256 = SHA256.Create();
+            SHA256 sha256 = ThreadLocalSha256.Value!;
             for (long i = start; i < end; i++)
             {
                 // Checkpoint 2: Dentro do ciclo de hash
