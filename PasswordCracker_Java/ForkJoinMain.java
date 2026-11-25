@@ -71,18 +71,18 @@ public class ForkJoinMain {
                 leftResult = leftTask.compute();
             }
 
-            if (found.get()) {
-                rightTask.cancel(true);
-            }
-
             boolean rightResult = false;
-            try {
-                rightResult = rightTask.join();
-            } catch (Exception ignored) {
-                // CancellationException caso a rightTask tenha sido cancelada
+            if (leftResult) {
+                rightTask.cancel(true);
+            } else {
+                try {
+                    rightResult = rightTask.join();
+                } catch (Exception ignored) {
+                    // CancellationException caso a rightTask tenha sido cancelada
+                }
             }
 
-            return leftResult || rightResult;
+            return leftResult || rightResult || found.get();
         }
     }
 
@@ -122,6 +122,7 @@ public class ForkJoinMain {
     public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations, ForkJoinPool pool) {
         found.set(false);
         CrackTask mainTask = new CrackTask(0, totalCombinations, targetHash, length, charset);
-        return pool.invoke(mainTask);
+        pool.invoke(mainTask);
+        return found.get();
     }
 }

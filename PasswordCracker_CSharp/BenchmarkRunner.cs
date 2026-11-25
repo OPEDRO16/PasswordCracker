@@ -21,6 +21,53 @@ public static class BenchmarkRunner
         return result;
     }
 
+    private static long StringToIndex(string password, string charset)
+    {
+        long index = 0;
+        int baseLen = charset.Length;
+        for (int i = 0; i < password.Length; i++)
+        {
+            int pos = charset.IndexOf(password[i]);
+            if (pos < 0)
+            {
+                throw new ArgumentException($"Caractere invalido no charset: {password[i]}");
+            }
+            index = index * baseLen + pos;
+        }
+        return index;
+    }
+
+    private static double ComputeMean(long[] values)
+    {
+        double sum = 0.0;
+        foreach (long v in values) sum += v;
+        return sum / values.Length;
+    }
+
+    private static double ComputeStdDev(long[] values, double mean)
+    {
+        double sumSq = 0.0;
+        foreach (long v in values)
+        {
+            double diff = v - mean;
+            sumSq += diff * diff;
+        }
+        return Math.Sqrt(sumSq / (values.Length - 1));
+    }
+
+    private static double ComputePercentile(long[] sortedValues, double percentile)
+    {
+        double pos = (percentile / 100.0) * (sortedValues.Length - 1);
+        int lower = (int)Math.Floor(pos);
+        int upper = (int)Math.Ceiling(pos);
+        if (lower == upper)
+        {
+            return sortedValues[lower];
+        }
+        double weight = pos - lower;
+        return sortedValues[lower] * (1.0 - weight) + sortedValues[upper] * weight;
+    }
+
     public static void RunAll(string machineName)
     {
         int numWorkers = Environment.ProcessorCount;
@@ -43,22 +90,28 @@ public static class BenchmarkRunner
             new("C11_Basic7_Long", "abril26", "BASIC", Hasher.CHARSET_BASIC, 7)
         };
 
-        string csvFileName = $"results_csharp_{machineName}.csv";
+        string rawCsvFile = $"results_csharp_{machineName}.csv";
+        string summaryCsvFile = $"summary_csharp_{machineName}.csv";
         using SHA256 sha256 = SHA256.Create();
 
         Console.WriteLine($"=== BENCHMARK C# ({machineName} | {numWorkers} threads) ===");
-        Console.WriteLine($"A exportar resultados para: {csvFileName}\n");
+        Console.WriteLine($"Dados brutos: {rawCsvFile} | Resumo: {summaryCsvFile}\n");
 
-        using var writer = new StreamWriter(csvFileName);
-        writer.WriteLine("Machine,Threads,Language,Pattern,Scenario,Password,Charset,Length,SearchSpace,Run,Time_ns,Time_ms");
+        using var rawWriter = new StreamWriter(rawCsvFile);
+        using var sumWriter = new StreamWriter(summaryCsvFile);
+
+        rawWriter.WriteLine("Machine,Threads,Language,Pattern,Scenario,Password,Charset,Length,SearchSpace,TargetIndex,HashesEvaluated,Run,Time_ns,Time_ms,Throughput_MHash_s");
+        sumWriter.WriteLine("Machine,Threads,Language,Pattern,Scenario,Password,Charset,Length,SearchSpace,TargetIndex,HashesEvaluated,Median_ms,Mean_ms,StdDev_ms,CV_Pct,IQR_ms,Rel_IQR_Pct,Speedup,Efficiency_Pct,Median_Throughput_MHash_s");
 
         for (int sIdx = 0; sIdx < scenarios.Count; sIdx++)
         {
             var sc = scenarios[sIdx];
             byte[] targetHash = Hasher.HashSHA256(sc.Password, sha256);
             long totalCombinations = IntPow(sc.Charset.Length, sc.Length);
+            long targetIndex = StringToIndex(sc.Password, sc.Charset);
+            long hashesEvaluated = targetIndex + 1;
 
-            Console.WriteLine($"[{sIdx + 1}/{scenarios.Count}] Cenario: {sc.Name} | Pass: '{sc.Password}' | Charset: {sc.CharsetName} ({sc.Charset.Length}) | Espaco: {totalCombinations:N0}");
+            Console.WriteLine($"[{sIdx + 1}/{scenarios.Count}] Cenario: {sc.Name} | Pass: '{sc.Password}' | Charset: {sc.CharsetName} ({sc.Charset.Length}) | Hashes: {hashesEvaluated:N0} / {totalCombinations:N0}");
 
             Console.Write($"   Warm-up ({warmupRuns}x): ");
             for (int w = 0; w < warmupRuns; w++)
@@ -108,13 +161,15 @@ public static class BenchmarkRunner
                     long elapsedNs = (long)(sw.ElapsedTicks * (1_000_000_000.0 / Stopwatch.Frequency));
                     results[pattern][r] = elapsedNs;
                     double elapsedMs = elapsedNs / 1_000_000.0;
+                    double throughputMHash = (hashesEvaluated * 1_000.0) / elapsedNs;
 
-                    writer.WriteLine(string.Format(CultureInfo.InvariantCulture,
-                        "{0},{1},CSharp,{2},{3},{4},{5},{6},{7},{8},{9},{10:F4}",
+                    rawWriter.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                        "{0},{1},CSharp,{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12:F4},{13:F4}",
                         machineName, numWorkers, pattern, sc.Name, sc.Password,
-                        sc.CharsetName, sc.Length, totalCombinations, r + 1, elapsedNs, elapsedMs));
+                        sc.CharsetName, sc.Length, totalCombinations, targetIndex,
+                        hashesEvaluated, r + 1, elapsedNs, elapsedMs, throughputMHash));
                 }
-                writer.Flush();
+                rawWriter.Flush();
 
                 if ((r + 1) % 5 == 0 || r == repetitions - 1)
                 {
@@ -122,26 +177,50 @@ public static class BenchmarkRunner
                 }
             }
 
-            long[] seqTimes = (long[])results["Sequential"].Clone();
-            long[] mwTimes = (long[])results["MasterWorker"].Clone();
-            long[] fjTimes = (long[])results["ForkJoin"].Clone();
-            Array.Sort(seqTimes);
-            Array.Sort(mwTimes);
-            Array.Sort(fjTimes);
+            long[] seqSorted = (long[])results["Sequential"].Clone();
+            Array.Sort(seqSorted);
+            double seqMedianNs = ComputePercentile(seqSorted, 50.0);
 
-            double seqMed = seqTimes[repetitions / 2] / 1_000_000.0;
-            double mwMed = mwTimes[repetitions / 2] / 1_000_000.0;
-            double fjMed = fjTimes[repetitions / 2] / 1_000_000.0;
+            foreach (string pattern in new[] { "Sequential", "MasterWorker", "ForkJoin" })
+            {
+                long[] rawTimes = results[pattern];
+                long[] sorted = (long[])rawTimes.Clone();
+                Array.Sort(sorted);
 
-            double seqIqr = (seqTimes[(repetitions * 3) / 4] - seqTimes[repetitions / 4]) / 1_000_000.0;
-            double mwIqr = (mwTimes[(repetitions * 3) / 4] - mwTimes[repetitions / 4]) / 1_000_000.0;
-            double fjIqr = (fjTimes[(repetitions * 3) / 4] - fjTimes[repetitions / 4]) / 1_000_000.0;
+                double medianNs = ComputePercentile(sorted, 50.0);
+                double q1Ns = ComputePercentile(sorted, 25.0);
+                double q3Ns = ComputePercentile(sorted, 75.0);
+                double iqrNs = q3Ns - q1Ns;
 
-            Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
-                "   -> Seq: {0:F2} ms (IQR: {1:F2}) | MW: {2:F2} ms (IQR: {3:F2}, Speedup: {4:F2}x) | FJ: {5:F2} ms (IQR: {6:F2}, Speedup: {7:F2}x)\n",
-                seqMed, seqIqr, mwMed, mwIqr, seqMed / mwMed, fjMed, fjIqr, seqMed / fjMed));
+                double meanNs = ComputeMean(rawTimes);
+                double stdDevNs = ComputeStdDev(rawTimes, meanNs);
+
+                double medianMs = medianNs / 1_000_000.0;
+                double meanMs = meanNs / 1_000_000.0;
+                double stdDevMs = stdDevNs / 1_000_000.0;
+                double iqrMs = iqrNs / 1_000_000.0;
+
+                double cvPct = (stdDevNs / meanNs) * 100.0;
+                double relIqrPct = (iqrNs / medianNs) * 100.0;
+                double speedup = pattern == "Sequential" ? 1.0 : (seqMedianNs / medianNs);
+                double efficiencyPct = pattern == "Sequential" ? 100.0 : (speedup / numWorkers) * 100.0;
+                double medianThroughput = (hashesEvaluated * 1_000.0) / medianNs;
+
+                sumWriter.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                    "{0},{1},CSharp,{2},{3},{4},{5},{6},{7},{8},{9},{10:F4},{11:F4},{12:F4},{13:F2},{14:F4},{15:F2},{16:F2},{17:F2},{18:F4}",
+                    machineName, numWorkers, pattern, sc.Name, sc.Password,
+                    sc.CharsetName, sc.Length, totalCombinations, targetIndex,
+                    hashesEvaluated, medianMs, meanMs, stdDevMs, cvPct, iqrMs,
+                    relIqrPct, speedup, efficiencyPct, medianThroughput));
+
+                Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                    "   -> {0,-12} | Med: {1,8:F2} ms | IQR Rel: {2,5:F2}% | CV: {3,5:F2}% | Speedup: {4,5:F2}x | Efic: {5,5:F1}% | {6,6:F2} MHash/s",
+                    pattern, medianMs, relIqrPct, cvPct, speedup, efficiencyPct, medianThroughput));
+            }
+            sumWriter.Flush();
+            Console.WriteLine();
         }
 
-        Console.WriteLine($"Concluido! Ficheiro guardado em: {csvFileName}");
+        Console.WriteLine($"Concluido! Ficheiros guardados: {rawCsvFile} e {summaryCsvFile}");
     }
 }
