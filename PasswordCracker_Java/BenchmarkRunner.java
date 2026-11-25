@@ -64,7 +64,7 @@ public class BenchmarkRunner {
                     SequentialMain.search(targetHash, sc.length(), sc.charset(), totalCombinations);
                     MasterWorkerMain.search(targetHash, sc.length(), sc.charset(), totalCombinations, numWorkers, chunkSize);
                     ForkJoinMain.search(targetHash, sc.length(), sc.charset(), totalCombinations, fjPool);
-                    System.out.println((w + 1) + " ");
+                    System.out.print((w + 1) + " ");
                 }
                 System.out.println("OK");
 

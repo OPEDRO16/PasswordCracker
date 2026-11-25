@@ -1,4 +1,6 @@
-﻿using System.Security.Cryptography;
+﻿namespace PasswordCracker_CSharp;
+
+using System.Security.Cryptography;
 using System.Text;
 
 public static class Hasher

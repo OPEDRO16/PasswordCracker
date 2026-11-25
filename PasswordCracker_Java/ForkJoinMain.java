@@ -64,22 +64,22 @@ public class ForkJoinMain {
             CrackTask leftTask = new CrackTask(start, mid, targetHash, length, charset);
             CrackTask rightTask = new CrackTask(mid, end, targetHash, length, charset);
 
-            leftTask.fork();
+            rightTask.fork();
 
-            boolean rightResult = false;
+            boolean leftResult = false;
             if (!found.get()) {
-                rightResult = rightTask.compute();
+                leftResult = leftTask.compute();
             }
 
             if (found.get()) {
-                leftTask.cancel(true);
+                rightTask.cancel(true);
             }
 
-            boolean leftResult = false;
+            boolean rightResult = false;
             try {
-                leftResult = leftTask.join();
+                rightResult = rightTask.join();
             } catch (Exception ignored) {
-                // CancellationException caso a leftTask tenha sido cancelada
+                // CancellationException caso a rightTask tenha sido cancelada
             }
 
             return leftResult || rightResult;

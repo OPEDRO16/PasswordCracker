@@ -50,7 +50,7 @@ public class MasterWorkerMain
         Console.WriteLine($"Tempo Mediano (ms): {medianTime / 1_000_000.0}");
     }
 
-    private static bool Search(byte[] targetHash, int length, string charset,
+    public static bool Search(byte[] targetHash, int length, string charset,
         long totalCombinations, int numWorkers, long chunkSize)
     {
         found = false;
@@ -80,10 +80,19 @@ public class MasterWorkerMain
             }
         }
         
-        // Poison Pills para assegurar a paragem de todos os workers
-        for (int i = 0; i < numWorkers; i++)
+        // Poison Pills para assegurar a paragem de todos os workers (apenas se nao encontrada)
+        if (!found)
         {
-            taskQueue.TryAdd(POISON_PILL, 10);
+            for (int i = 0; i < numWorkers; i++)
+            {
+                while (!found)
+                {
+                    if (taskQueue.TryAdd(POISON_PILL, 10))
+                    {
+                        break;
+                    }
+                }
+            }
         }
 
         foreach (var thread in workerThreads)

@@ -11,8 +11,8 @@ public class SequentialMain {
         byte[] targetHash = md.digest(targetPassword.getBytes(StandardCharsets.UTF_8));
         //mudar charset para testar diferentes níveis de complexidade
         String activeCharset = Hasher.CHARSET_BASIC;
-        int lenght = 4;
-        long totalCombinations = (long) Math.pow(activeCharset.length(), lenght);
+        int length = 4;
+        long totalCombinations = (long) Math.pow(activeCharset.length(), length);
 
         int repetitions = 30;
         int warmupRuns = 5;
@@ -22,7 +22,7 @@ public class SequentialMain {
 
         for (int i = 0; i < warmupRuns + repetitions; i++) {
             long startTime = System.nanoTime();
-            search(targetHash, lenght, activeCharset, totalCombinations);
+            search(targetHash, length, activeCharset, totalCombinations);
             long endTime = System.nanoTime();
             if (i >= warmupRuns) {
                 executionTimes[i - warmupRuns] = endTime - startTime;
@@ -31,8 +31,8 @@ public class SequentialMain {
 
         Arrays.sort(executionTimes);
         long medianTime = executionTimes[repetitions / 2];
-        System.out.println("Tempo médio de execução: " + medianTime + " nanosegundos");
-        System.out.println("Tempo médio de execução: " + medianTime / 1_000_000.0 + " microsegundos");
+        System.out.println("Tempo Mediano Sequencial (ns): " + medianTime);
+        System.out.println("Tempo Mediano Sequencial (ms): " + medianTime / 1_000_000.0);
     }
 
     public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations) throws Exception {

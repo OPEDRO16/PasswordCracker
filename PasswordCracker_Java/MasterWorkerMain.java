@@ -76,9 +76,15 @@ public class MasterWorkerMain {
             }
         }
 
-        // Poison Pill para cada worker
-        for (int i = 0; i < numWorkers; i++) {
-            taskQueue.offer(POISON_PILL, 10, TimeUnit.MILLISECONDS);
+        // Poison Pill para cada worker (apenas necessario caso a password nao tenha sido encontrada)
+        if (!found.get()) {
+            for (int i = 0; i < numWorkers; i++) {
+                while (!found.get()) {
+                    if (taskQueue.offer(POISON_PILL, 10, TimeUnit.MILLISECONDS)) {
+                        break;
+                    }
+                }
+            }
         }
 
         // Aguardar conclusão de todos os workers

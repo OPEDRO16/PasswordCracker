@@ -1,3 +1,5 @@
+namespace PasswordCracker_CSharp;
+
 using System;
 using System.Diagnostics;
 using System.Security.Cryptography;
