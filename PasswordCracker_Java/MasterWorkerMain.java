@@ -50,7 +50,7 @@ public class MasterWorkerMain {
         System.out.println("Tempo Mediano (ms): " + (medianTime / 1_000_000.0));
     }
 
-    private static boolean search(byte[] targetHash, int length, String charset, long totalCombinations,
+    public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations,
                                         int numWorkers, long chunkSize) throws InterruptedException {
 
         found.set(false);

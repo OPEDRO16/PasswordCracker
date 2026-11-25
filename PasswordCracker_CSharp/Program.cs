@@ -6,26 +6,24 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        string mode = args.Length > 0 ? args[0].ToLowerInvariant() : "all";
+        string arg = args.Length > 0 ? args[0] : "Desktop";
+        string lower = arg.ToLowerInvariant();
 
-        if (mode.Contains("seq"))
+        if (lower == "seq")
         {
             SequentialMain.Run();
         }
-        if (mode.Contains("master"))
+        else if (lower == "master")
         {
             MasterWorkerMain.Run();
         }
-        else if (mode.Contains("fork"))
+        else if (lower == "fork")
         {
             ForkJoinMain.Run();
         }
         else
         {
-            Console.WriteLine("=== EXECUTANDO TODOS OS BENCHMARKS (C#) ===");
-            MasterWorkerMain.Run();
-            Console.WriteLine("\n-------------------------------------------");
-            ForkJoinMain.Run();
+            BenchmarkRunner.RunAll(arg);
         }
     }
 }

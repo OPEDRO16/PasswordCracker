@@ -35,7 +35,7 @@ public class SequentialMain {
         System.out.println("Tempo médio de execução: " + medianTime / 1_000_000.0 + " microsegundos");
     }
 
-    private static boolean search(byte[] targetHash, int length, String charset, long totalCombinations) throws Exception {
+    public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
 
         for (long i = 0; i < totalCombinations; i++){
