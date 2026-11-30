@@ -60,12 +60,13 @@ public class BenchmarkRunner {
 
     public static void main(String[] args) throws Exception{
         String machineName = args.length > 0 ? args[0] : "Desktop";
+        String scenarioFilter = args.length > 1 ? args[1] : null;
         int numWorkers = Runtime.getRuntime().availableProcessors();
         long chunkSize = 50_000;
         int warmupRuns = 5;
         int repetitions = 30;
 
-        List<Scenario> scenarios = List.of(
+        List<Scenario> allScenarios = List.of(
                 new Scenario("C01_Basic4_Early", "code", "BASIC", Hasher.CHARSET_BASIC, 4),
                 new Scenario("C02_Basic4_Late", "1234", "BASIC", Hasher.CHARSET_BASIC, 4),
                 new Scenario("C03_Medium4_Mid", "Dev1", "MEDIUM", Hasher.CHARSET_MEDIUM, 4),
@@ -78,6 +79,16 @@ public class BenchmarkRunner {
                 new Scenario("C10_Basic6_Long", "animal", "BASIC", Hasher.CHARSET_BASIC, 6),
                 new Scenario("C11_Basic7_Long", "abril26", "BASIC", Hasher.CHARSET_BASIC, 7)
         );
+
+        List<Scenario> scenarios = scenarioFilter == null ? allScenarios :
+                allScenarios.stream()
+                        .filter(s -> s.name().toLowerCase().contains(scenarioFilter.toLowerCase()))
+                        .toList();
+
+        if (scenarios.isEmpty()) {
+            System.err.println("Nenhum cenario corresponde ao filtro: " + scenarioFilter);
+            return;
+        }
 
         String rawCsvFile = "results_java_" + machineName + ".csv";
         String summaryCsvFile = "summary_java_" + machineName + ".csv";

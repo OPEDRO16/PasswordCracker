@@ -68,14 +68,14 @@ public static class BenchmarkRunner
         return sortedValues[lower] * (1.0 - weight) + sortedValues[upper] * weight;
     }
 
-    public static void RunAll(string machineName)
+    public static void RunAll(string machineName, string? scenarioFilter = null)
     {
         int numWorkers = Environment.ProcessorCount;
         long chunkSize = 50_000;
         int warmupRuns = 5;
         int repetitions = 30;
 
-        var scenarios = new List<Scenario>
+        var allScenarios = new List<Scenario>
         {
             new("C01_Basic4_Early", "code", "BASIC", Hasher.CHARSET_BASIC, 4),
             new("C02_Basic4_Late", "1234", "BASIC", Hasher.CHARSET_BASIC, 4),
@@ -89,6 +89,16 @@ public static class BenchmarkRunner
             new("C10_Basic6_Long", "animal", "BASIC", Hasher.CHARSET_BASIC, 6),
             new("C11_Basic7_Long", "abril26", "BASIC", Hasher.CHARSET_BASIC, 7)
         };
+
+        var scenarios = string.IsNullOrEmpty(scenarioFilter)
+            ? allScenarios
+            : allScenarios.Where(s => s.Name.Contains(scenarioFilter, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        if (scenarios.Count == 0)
+        {
+            Console.Error.WriteLine($"Nenhum cenario corresponde ao filtro: {scenarioFilter}");
+            return;
+        }
 
         string rawCsvFile = $"results_csharp_{machineName}.csv";
         string summaryCsvFile = $"summary_csharp_{machineName}.csv";

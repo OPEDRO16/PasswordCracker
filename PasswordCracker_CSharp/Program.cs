@@ -23,7 +23,8 @@ public class Program
         }
         else
         {
-            BenchmarkRunner.RunAll(arg);
+            string? filter = args.Length > 1 ? args[1] : null;
+            BenchmarkRunner.RunAll(arg, filter);
         }
     }
 }
