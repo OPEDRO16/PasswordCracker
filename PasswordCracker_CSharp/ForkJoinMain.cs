@@ -3,21 +3,35 @@
 using System;
 using System.Diagnostics;
 using System.Security.Cryptography;
+using System.Threading;
 using System.Threading.Tasks;
 
 public class ForkJoinMain
 {
     public const long THRESHOLD = 20_000;
-    public static volatile bool found = false;
+    private const long WINDOW_CHUNKS_PER_WORKER = 8;
+
+    private sealed class SearchState
+    {
+        public volatile bool Found;
+    }
 
     private static readonly ThreadLocal<SHA256> ThreadLocalSha256 = new ThreadLocal<SHA256>(SHA256.Create);
 
     public static long CalculateThreshold(long totalCombinations, int numWorkers)
     {
-        // Granularidade base de 20_000 para espaços pequenos e médios.
-        // Para espaços massivos (>10^8), calcula um limiar adaptativo para evitar sobrecarregar
-        // a ThreadPool com milhões de tarefas, mantendo ~1000 a 3000 tarefas balanceadas.
-        return Math.Max(THRESHOLD, totalCombinations / ((long)numWorkers * 64L));
+        return THRESHOLD;
+    }
+
+    private static long CalculateWindowSize(long threshold, int numWorkers)
+    {
+        long safeThreshold = Math.Max(1L, threshold);
+        long safeWorkers = Math.Max(1, numWorkers);
+        if (safeThreshold > long.MaxValue / (safeWorkers * WINDOW_CHUNKS_PER_WORKER))
+        {
+            return long.MaxValue;
+        }
+        return safeThreshold * safeWorkers * WINDOW_CHUNKS_PER_WORKER;
     }
 
     public static void Run()
@@ -57,21 +71,34 @@ public class ForkJoinMain
 
     public static bool Search(byte[] targetHash, int length, string charset, long totalCombinations)
     {
-        found = false;
         long threshold = CalculateThreshold(totalCombinations, Environment.ProcessorCount);
-        return RunForkJoin(0, totalCombinations, targetHash, length, charset, threshold);
+        return Search(targetHash, length, charset, totalCombinations, threshold);
     }
 
     public static bool Search(byte[] targetHash, int length, string charset, long totalCombinations, long threshold)
     {
-        found = false;
-        return RunForkJoin(0, totalCombinations, targetHash, length, charset, threshold);
+        var state = new SearchState();
+        long windowSize = CalculateWindowSize(threshold, Environment.ProcessorCount);
+
+        for (long windowStart = 0; windowStart < totalCombinations && !state.Found; windowStart += windowSize)
+        {
+            long windowEnd = windowStart > totalCombinations - windowSize
+                ? totalCombinations
+                : windowStart + windowSize;
+
+            if (RunForkJoin(windowStart, windowEnd, targetHash, length, charset, threshold, state) || state.Found)
+            {
+                return true;
+            }
+        }
+
+        return state.Found;
     }
 
-    private static bool RunForkJoin(long start, long end, byte[] targetHash, int length, string charset, long threshold)
+    private static bool RunForkJoin(long start, long end, byte[] targetHash, int length, string charset, long threshold, SearchState state)
     {
         // Checkpoint 1: Se já foi encontrado por outra branch, abortar imediatamente
-        if (found) return false;
+        if (state.Found) return false;
         
         // Caso base: trabalho pequeno o suficiente para computação direta
         if ((end - start) <= threshold)
@@ -80,13 +107,13 @@ public class ForkJoinMain
             for (long i = start; i < end; i++)
             {
                 // Checkpoint 2: Dentro do ciclo de hash
-                if (found) return false;
+                if (state.Found) return false;
 
                 string candidate = Hasher.IndexToString(i, length, charset);
                 byte[] hash = Hasher.HashSHA256(candidate, sha256);
                 if (hash.AsSpan().SequenceEqual(targetHash))
                 {
-                    found = true;
+                    state.Found = true;
                     return true;
                 }
             }
@@ -98,32 +125,25 @@ public class ForkJoinMain
 
         // Dispara a partição direita na ThreadPool de forma assíncrona (Fork)
         Task<bool>? rightTask = null;
-        if (!found)
+        if (!state.Found)
         {
-            rightTask = Task.Run(() => !found && RunForkJoin(mid, end, targetHash, length, charset, threshold));
+            rightTask = Task.Run(() => !state.Found && RunForkJoin(mid, end, targetHash, length, charset, threshold, state));
         }
 
         // Executa a partição esquerda de forma síncrona na thread atual (Compute)
-        bool leftResult = !found && RunForkJoin(start, mid, targetHash, length, charset, threshold);
+        bool leftResult = !state.Found && RunForkJoin(start, mid, targetHash, length, charset, threshold, state);
 
+        // Aguarda sempre a tarefa direita para garantir que nenhuma tarefa fica ativa entre execuções
         bool rightResult = false;
         if (rightTask != null)
         {
-            // Se já foi encontrado (à esquerda ou por outra thread), não bloqueia à espera da tarefa direita
-            if (leftResult || found)
+            try
             {
-                // Deixa a tarefa da ThreadPool sair no seu próximo checkpoint
+                rightResult = rightTask.GetAwaiter().GetResult();
             }
-            else
-            {
-                try
-                {
-                    rightResult = rightTask.GetAwaiter().GetResult();
-                }
-                catch (Exception) { }
-            }
+            catch (Exception) { }
         }
 
-        return leftResult || rightResult || found;
+        return leftResult || rightResult || state.Found;
     }
 }

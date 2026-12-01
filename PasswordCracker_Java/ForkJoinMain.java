@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ForkJoinMain {
     public static final long THRESHOLD = 20_000;
-    public static final AtomicBoolean found = new AtomicBoolean(false);
+    private static final long WINDOW_CHUNKS_PER_WORKER = 8L;
 
     private static final ThreadLocal<MessageDigest> THREAD_LOCAL_MD = ThreadLocal.withInitial(() -> {
         try {
@@ -21,10 +21,16 @@ public class ForkJoinMain {
     });
 
     public static long calculateThreshold(long totalCombinations, int numWorkers) {
-        // Granularidade base de 20_000 para espaços pequenos e médios.
-        // Para espaços massivos (>10^8), calcula um limiar adaptativo para evitar a criação
-        // de milhões de objetos RecursiveTask, mantendo a árvore equilibrada (~1000 a 3000 tarefas).
-        return Math.max(THRESHOLD, totalCombinations / ((long) numWorkers * 64L));
+        return THRESHOLD;
+    }
+
+    private static long calculateWindowSize(long threshold, int numWorkers) {
+        long safeThreshold = Math.max(1L, threshold);
+        long safeWorkers = Math.max(1, numWorkers);
+        if (safeThreshold > Long.MAX_VALUE / (safeWorkers * WINDOW_CHUNKS_PER_WORKER)) {
+            return Long.MAX_VALUE;
+        }
+        return safeThreshold * safeWorkers * WINDOW_CHUNKS_PER_WORKER;
     }
 
     static class CrackTask extends RecursiveTask<Boolean> {
@@ -34,14 +40,16 @@ public class ForkJoinMain {
         private final int length;
         private final String charset;
         private final long threshold;
+        private final AtomicBoolean found;
 
-        public CrackTask(long start, long end, byte[] targetHash, int length, String charset, long threshold) {
+        public CrackTask(long start, long end, byte[] targetHash, int length, String charset, long threshold, AtomicBoolean found) {
             this.start = start;
             this.end = end;
             this.targetHash = targetHash;
             this.length = length;
             this.charset = charset;
             this.threshold = threshold;
+            this.found = found;
         }
 
         @Override
@@ -70,8 +78,8 @@ public class ForkJoinMain {
 
             // Checkpoint 3: Divisão recursiva
             long mid = start + (end - start) / 2;
-            CrackTask leftTask = new CrackTask(start, mid, targetHash, length, charset, threshold);
-            CrackTask rightTask = new CrackTask(mid, end, targetHash, length, charset, threshold);
+            CrackTask leftTask = new CrackTask(start, mid, targetHash, length, charset, threshold, found);
+            CrackTask rightTask = new CrackTask(mid, end, targetHash, length, charset, threshold, found);
 
             rightTask.fork();
 
@@ -81,16 +89,14 @@ public class ForkJoinMain {
             }
 
             boolean rightResult = false;
-            // Correção de cancelamento: se encontrou localmente OU globalmente noutra thread,
-            // cancela a tarefa direita em vez de fazer join desnecessário
             if (leftResult || found.get()) {
                 rightTask.cancel(true);
-            } else {
-                try {
-                    rightResult = rightTask.join();
-                } catch (Exception ignored) {
-                    // CancellationException caso a rightTask tenha sido cancelada
-                }
+            }
+            // Aguarda sempre a conclusão/cancelamento para garantir zero tarefas pendentes entre execuções
+            try {
+                rightResult = rightTask.join();
+            } catch (Exception ignored) {
+                // CancellationException caso a rightTask tenha sido cancelada antes de iniciar
             }
 
             return leftResult || rightResult || found.get();
@@ -131,11 +137,23 @@ public class ForkJoinMain {
     }
 
     public static boolean search(byte[] targetHash, int length, String charset, long totalCombinations, ForkJoinPool pool) {
-        found.set(false);
-        int numWorkers = pool != null ? pool.getParallelism() : Runtime.getRuntime().availableProcessors();
+        ForkJoinPool effectivePool = pool != null ? pool : ForkJoinPool.commonPool();
+        int numWorkers = effectivePool.getParallelism();
         long threshold = calculateThreshold(totalCombinations, numWorkers);
-        CrackTask mainTask = new CrackTask(0, totalCombinations, targetHash, length, charset, threshold);
-        pool.invoke(mainTask);
-        return found.get();
+        long windowSize = calculateWindowSize(threshold, numWorkers);
+        AtomicBoolean searchFound = new AtomicBoolean(false);
+
+        for (long windowStart = 0; windowStart < totalCombinations && !searchFound.get(); windowStart += windowSize) {
+            long windowEnd = (windowStart > totalCombinations - windowSize)
+                    ? totalCombinations
+                    : windowStart + windowSize;
+
+            CrackTask windowTask = new CrackTask(windowStart, windowEnd, targetHash, length, charset, threshold, searchFound);
+            effectivePool.invoke(windowTask);
+            if (searchFound.get()) {
+                return true;
+            }
+        }
+        return searchFound.get();
     }
 }
