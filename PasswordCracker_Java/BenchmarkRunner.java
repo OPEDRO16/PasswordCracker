@@ -124,7 +124,7 @@ public class BenchmarkRunner {
                 }
                 System.out.println("OK");
 
-                Map<String, long[]> results = new LinkedHashgMap<>();
+                Map<String, long[]> results = new LinkedHashMap<>();
                 results.put("Sequential", new long[repetitions]);
                 results.put("MasterWorker", new long[repetitions]);
                 results.put("ForkJoin", new long[repetitions]);

@@ -86,9 +86,9 @@ public class ForkJoinMain
                 ? totalCombinations
                 : windowStart + windowSize;
 
-            if (RunForkJoin(windowStart, windowEnd, targetHash, length, charset, threshold, state) || state.Found)
+            if (RunForkJoin(windowStart, windowEnd, targetHash, length, charset, threshold, state) || state.Found || windowEnd == totalCombinations)
             {
-                return true;
+                break;
             }
         }
 

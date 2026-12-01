@@ -34,6 +34,7 @@ public class ForkJoinMain {
     }
 
     static class CrackTask extends RecursiveTask<Boolean> {
+        private static final long serialVersionUID = 1L;
         private final long start;
         private final long end;
         private final byte[] targetHash;
@@ -150,8 +151,8 @@ public class ForkJoinMain {
 
             CrackTask windowTask = new CrackTask(windowStart, windowEnd, targetHash, length, charset, threshold, searchFound);
             effectivePool.invoke(windowTask);
-            if (searchFound.get()) {
-                return true;
+            if (searchFound.get() || windowEnd == totalCombinations) {
+                break;
             }
         }
         return searchFound.get();
