@@ -1,0 +1,79 @@
+% Tabelas geradas automaticamente por analyze_results.py
+
+% --- TABELA 1: MEDIANA (ms) E SPEEDUP POR CENÁRIO ---
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Median execution time (ms) and speedup ($S = T_{\text{seq}}/T_{\text{par}}$) across all 11 benchmark scenarios ($N=30$ runs per combination).}
+\label{tab:results_summary}
+\begin{tabular}{l l r | r r r | r r r}
+\toprule
+\textbf{Scenario} & \textbf{Target} & \textbf{Hashes} & \multicolumn{3}{c|}{\textbf{Desktop (28 Threads) — Java / C\#}} & \multicolumn{3}{c}{\textbf{Laptop (8 Threads) — Java / C\#}} \\
+ & & & \textbf{Seq (ms)} & \textbf{MW ($S$)} & \textbf{FJ ($S$)} & \textbf{Seq (ms)} & \textbf{MW ($S$)} & \textbf{FJ ($S$)} \\
+\midrule
+C01 & \texttt{code} & 0.11M & 7.5 / 13.9 & 3.50$\times$ / 2.02$\times$ & 3.81$\times$ / 5.36$\times$ & 11.5 / 29.6 & 4.05$\times$ / 3.64$\times$ & 0.51$\times$ / 1.44$\times$ \\
+C02 & \texttt{1234} & 1.30M & 86.5 / 159.3 & 9.52$\times$ / 5.78$\times$ & 20.08$\times$ / 6.73$\times$ & 129.0 / 228.4 & 3.11$\times$ / 2.61$\times$ & 3.40$\times$ / 2.81$\times$ \\
+C03 & \texttt{Dev1} & 6.93M & 462.1 / 836.7 & 13.29$\times$ / 6.28$\times$ & 12.34$\times$ / 4.86$\times$ & 695.4 / 1217.5 & 3.49$\times$ / 3.01$\times$ & 3.47$\times$ / 2.86$\times$ \\
+C04 & \texttt{Root} & 10.30M & 685.8 / 1262.2 & 10.94$\times$ / 6.29$\times$ & 11.69$\times$ / 4.53$\times$ & 1044.7 / 1817.7 & 3.70$\times$ / 3.16$\times$ & 3.45$\times$ / 2.83$\times$ \\
+C05 & \texttt{P@ss} & 29.40M & 1969.6 / 3569.0 & 14.55$\times$ / 7.23$\times$ & 14.11$\times$ / 4.65$\times$ & 2971.1 / 5156.9 & 3.56$\times$ / 3.08$\times$ & 3.60$\times$ / 2.90$\times$ \\
+C06 & \texttt{hello} & 11.96M & 858.8 / 1580.0 & 14.67$\times$ / 4.18$\times$ & 13.34$\times$ / 3.49$\times$ & 1288.9 / 2212.9 & 3.64$\times$ / 3.17$\times$ & 3.58$\times$ / 2.79$\times$ \\
+C07 & \texttt{t1ger} & 33.18M & 2391.3 / 4359.5 & 13.43$\times$ / 3.96$\times$ & 13.47$\times$ / 3.65$\times$ & 3667.6 / 6085.5 & 3.61$\times$ / 3.14$\times$ & 3.67$\times$ / 2.95$\times$ \\
+C08 & \texttt{c0d3R} & 41.96M & 3027.8 / 5465.7 & 14.14$\times$ / 4.01$\times$ & 12.09$\times$ / 4.07$\times$ & 4533.3 / 7753.4 & 3.64$\times$ / 3.18$\times$ & 3.71$\times$ / 3.00$\times$ \\
+C09 & \texttt{a3@St} & 39.28M & 2827.2 / 5122.5 & 14.33$\times$ / 4.27$\times$ & 14.41$\times$ / 3.95$\times$ & 4238.1 / 7251.7 & 3.62$\times$ / 3.17$\times$ & 3.66$\times$ / 2.94$\times$ \\
+C10 & \texttt{animal} & 22.22M & 1719.6 / 3005.7 & 13.39$\times$ / 10.35$\times$ & 14.01$\times$ / 8.14$\times$ & 2529.3 / 4219.6 & 3.71$\times$ / 3.25$\times$ & 3.70$\times$ / 3.02$\times$ \\
+C11 & \texttt{abril26} & 89.41M & 7324.2 / 12444.1 & 16.07$\times$ / 10.86$\times$ & 15.03$\times$ / 6.21$\times$ & 10648.6 / 17572.8 & 3.73$\times$ / 3.39$\times$ & 3.81$\times$ / 3.11$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% --- TABELA 2: WILCOXON SIGNED-RANK (MASTER-WORKER VS FORK-JOIN) ---
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Paired Wilcoxon signed-rank test ($p_{\text{Holm}}$, family $m=44$) and rank-biserial correlation ($r$) comparing Master/Worker vs. Fork/Join ($T_{\text{MW}} - T_{\text{FJ}}$). Positive $r > 0$ indicates Fork/Join is faster; negative $r < 0$ indicates Master/Worker is faster.}
+\label{tab:wilcoxon_mw_fj}
+\begin{tabular}{l | c c | c c | c c | c c}
+\toprule
+\textbf{Scenario} & \multicolumn{2}{c|}{\textbf{Desktop Java}} & \multicolumn{2}{c|}{\textbf{Desktop C\#}} & \multicolumn{2}{c|}{\textbf{Laptop Java}} & \multicolumn{2}{c}{\textbf{Laptop C\#}} \\
+ & $p_{\text{Holm}}$ & $r$ & $p_{\text{Holm}}$ & $r$ & $p_{\text{Holm}}$ & $r$ & $p_{\text{Holm}}$ & $r$ \\
+\midrule
+C01 & 1.000 & -0.23 & $<.001$ & +1.00 & $<.001$ & -1.00 & 0.002 & -0.77 \\
+C02 & $<.001$ & +1.00 & 0.167 & +0.51 & $<.001$ & +1.00 & $<.001$ & +0.98 \\
+C03 & 0.953 & -0.33 & $<.001$ & -0.91 & 1.000 & +0.26 & $<.001$ & -0.96 \\
+C04 & 0.884 & +0.37 & $<.001$ & -0.95 & $<.001$ & -1.00 & $<.001$ & -1.00 \\
+C05 & 1.000 & -0.07 & 0.009 & -0.70 & 0.026 & +0.64 & $<.001$ & -1.00 \\
+C06 & 1.000 & +0.03 & $<.001$ & -0.86 & 0.884 & -0.35 & $<.001$ & -1.00 \\
+C07 & 1.000 & +0.03 & 0.099 & -0.56 & 0.034 & +0.63 & $<.001$ & -1.00 \\
+C08 & 0.001 & -0.78 & 0.114 & -0.55 & 0.015 & +0.67 & $<.001$ & -0.88 \\
+C09 & 1.000 & +0.00 & 0.884 & -0.37 & 0.002 & +0.77 & $<.001$ & -1.00 \\
+C10 & 0.130 & +0.54 & 0.003 & -0.75 & 1.000 & +0.02 & $<.001$ & -1.00 \\
+C11 & 0.315 & -0.46 & $<.001$ & -0.93 & $<.001$ & +0.99 & $<.001$ & -1.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% --- TABELA 3: MANN-WHITNEY U (JAVA VS C#) ---
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Mann-Whitney U test ($p_{\text{Holm}}$, family $m=66$) and Cliff's $\delta$ comparing C\# vs. Java execution times ($\delta > 0$ indicates Java is faster). Ratio reports $\text{Median}_{\text{C\#}} / \text{Median}_{\text{Java}}$.}
+\label{tab:mwu_java_csharp}
+\begin{tabular}{l | c c c | c c c | c c c | c c c}
+\toprule
+\textbf{Scen.} & \multicolumn{3}{c|}{\textbf{Desktop MW}} & \multicolumn{3}{c|}{\textbf{Desktop FJ}} & \multicolumn{3}{c|}{\textbf{Laptop MW}} & \multicolumn{3}{c}{\textbf{Laptop FJ}} \\
+ & Ratio & $p_{\text{Holm}}$ & $\delta$ & Ratio & $p_{\text{Holm}}$ & $\delta$ & Ratio & $p_{\text{Holm}}$ & $\delta$ & Ratio & $p_{\text{Holm}}$ & $\delta$ \\
+\midrule
+C01 & 3.21$\times$ & $<.001$ & +1.00 & 1.32$\times$ & 1.000 & +0.08 & 2.86$\times$ & $<.001$ & +1.00 & 0.91$\times$ & 1.000 & +0.02 \\
+C02 & 3.03$\times$ & $<.001$ & +1.00 & 5.49$\times$ & $<.001$ & +1.00 & 2.11$\times$ & $<.001$ & +1.00 & 2.14$\times$ & $<.001$ & +1.00 \\
+C03 & 3.83$\times$ & $<.001$ & +1.00 & 4.60$\times$ & $<.001$ & +1.00 & 2.03$\times$ & $<.001$ & +1.00 & 2.13$\times$ & $<.001$ & +1.00 \\
+C04 & 3.20$\times$ & $<.001$ & +1.00 & 4.75$\times$ & $<.001$ & +1.00 & 2.04$\times$ & $<.001$ & +1.00 & 2.12$\times$ & $<.001$ & +1.00 \\
+C05 & 3.65$\times$ & $<.001$ & +1.00 & 5.50$\times$ & $<.001$ & +1.00 & 2.00$\times$ & $<.001$ & +1.00 & 2.15$\times$ & $<.001$ & +1.00 \\
+C06 & 6.46$\times$ & $<.001$ & +1.00 & 7.03$\times$ & $<.001$ & +1.00 & 1.97$\times$ & $<.001$ & +1.00 & 2.20$\times$ & $<.001$ & +1.00 \\
+C07 & 6.18$\times$ & $<.001$ & +1.00 & 6.73$\times$ & $<.001$ & +1.00 & 1.90$\times$ & $<.001$ & +1.00 & 2.07$\times$ & $<.001$ & +1.00 \\
+C08 & 6.36$\times$ & $<.001$ & +1.00 & 5.36$\times$ & $<.001$ & +1.00 & 1.96$\times$ & $<.001$ & +1.00 & 2.11$\times$ & $<.001$ & +1.00 \\
+C09 & 6.08$\times$ & $<.001$ & +1.00 & 6.61$\times$ & $<.001$ & +1.00 & 1.95$\times$ & $<.001$ & +1.00 & 2.13$\times$ & $<.001$ & +1.00 \\
+C10 & 2.26$\times$ & $<.001$ & +1.00 & 3.01$\times$ & $<.001$ & +1.00 & 1.90$\times$ & $<.001$ & +1.00 & 2.05$\times$ & $<.001$ & +1.00 \\
+C11 & 2.51$\times$ & $<.001$ & +1.00 & 4.11$\times$ & $<.001$ & +1.00 & 1.82$\times$ & $<.001$ & +1.00 & 2.02$\times$ & $<.001$ & +1.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
