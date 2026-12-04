@@ -21,18 +21,16 @@ PasswordCracker/
 ## Running the Benchmarks
 Note: To minimize OS scheduling noise and background interference, close unnecessary applications, plug laptops into power, and run directly from a terminal.
 
-Replce *Desktop* with *Laptop* depending on the machine.
+Open terminal in PasswordCracker and replace *Desktop* with *Laptop* depending on the machine.
 
 ### Java
 ```code
-cd PasswordCracker_Java
 javac -d out PasswordCracker_Java/*.java
 java -cp out PasswordCracker_Java.Main Desktop
 ```
 
 ### C#
 ```code
-cd PasswordCracker_CSharp
 dotnet run -c Release --project PasswordCracker_CSharp -- Desktop
 ```
 

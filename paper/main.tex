@@ -1,0 +1,103 @@
+%%
+%% Final Paper — Programação Paralela e Concorrente (2026/2027)
+%% Template: acmart (sigplan), DI/FCUL
+%% Limit: max 5 pages of content + up to 2 pages of references.
+%%
+\documentclass[sigplan]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% Pacotes essenciais para tabelas científicas, matemática e figuras
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{balance}
+
+% Caminho relativo para as figuras geradas por analyze_results.py
+\graphicspath{{../analysis_output/figures/}}
+
+\begin{document}
+
+\title{Empirical Evaluation of Master/Worker and Fork/Join Parallelism for Brute-Force SHA-256 Password Recovery in Java and C\#}
+
+\author{Pedro Alexandre Melo Marques}
+\affiliation{%
+	\institution{
+		Programação Paralela e Concorrente \\
+		Mestrado em Engenharia Informática \\
+		Faculdade de Ciências, Universidade de Lisboa}
+	\city{}
+	\country{}
+}
+\email{fc68054@alunos.ciencias.ulisboa.pt}
+
+\begin{abstract}
+	Brute-force password cracking is an embarrassingly parallel workload, as the main task can be divided into several completely independent subtasks. In this project, I evaluated the execution time, speedup, parallel efficiency, and runtime stability of Sequential, Master/Worker, and Fork/Join approaches implemented in both Java and C\#.
+	I analyzed 11 different passwords and executed 30 runs per configuration (totaling 3,960 measurements: $30\text{ runs} \times 11\text{ scenarios} \times 3\text{ patterns} \times 2\text{ languages} \times 2\text{ machines} = 3{,}960\text{ executions}$) across two different machines: a 28-thread hybrid Desktop (Intel Core i7-14700) and an 8-thread homogeneous Laptop (Intel Core i7-11370H).
+	Since the data proved not to follow a normal distribution due to factors such as the Garbage Collector, I used non-parametric statistical tests that demonstrated the following: consistently superior throughput ($1.7\times$ to $2.5\times$) from Java compared to C\#, that the Master/Worker model outperformed the Fork/Join approach in most medium and long duration scenarios due to lower computational overhead from task decomposition, and that the hybrid nature of the Desktop (combining P-cores and E-cores) translates into higher execution variability than observed on the homogeneous Laptop, as my program assumes all threads have equal processing capacity.
+\end{abstract}
+
+\pagestyle{plain}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Context}
+Brute-force password cracking via cryptographic hashing is an embarrassingly parallel workload: each candidate word in a search space of size $X^Y$ (where $X$ is the character set size and $Y$ is the length of the target password) can be generated and verified independently. However, password cracking has another constraint: joint termination (\emph{early exit}), since whenever one thread discovers the target word, all other threads must stop their tasks in order to not waste CPU cycles.
+
+\subsection{Motivation}
+Validating password security through exhaustive search requires a good use of available CPU resources. Understanding which language and which parallelization pattern (Master/Worker or Fork/Join) minimizes wasted execution time under early-exit workloads is essential for designing cryptographic auditing or compute-intensive systems, especially when deploying across modern heterogeneous multi-core processors.
+
+\subsection{Research Questions and Hypotheses}
+In this study, I address three empirical research questions:
+\begin{itemize}
+	\item \textbf{RQ1.} Does the Fork/Join pattern outperform the Master/Worker pattern in execution time for cracking passwords of various difficulties (in Java and C\#)? \textbf{H1.} Fork/Join is expected to show better performance and lower overhead in tasks with irregular distribution due to its work-stealing mechanism, preventing some threads from sitting idle in the centralized queue of the Master/Worker pattern.
+	\item \textbf{RQ2.} How does the hardware used (Desktop vs. Laptop computer) affect the performance scaling of both engines during a sustained workload? \textbf{H2.} The Desktop computer is expected to maintain much more consistent times, while the Laptop will suffer from greater variance in the measured times due to thermal limitations.
+	\item \textbf{RQ3.} How does the character set used affect the difficulty of cracking passwords? \textbf{H3.} The inclusion of numbers, special characters, and the variation between uppercase and lowercase letters is expected to exponentially increase the search space and, consequently, the cracking time.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+% Mínimo de 6 referências: Lea (Fork/Join), Blumofe & Leiserson (work-stealing),
+% Georges et al. (JVM benchmarking), Hoefler & Belli (parallel benchmarking),
+% Microsoft .NET TPL docs, Mytkowicz et al. (measurement bias)
+
+\section{Methodology}
+\label{sec:methodology}
+% Motores construídos (Sequential, MasterWorker, ForkJoin), parâmetros (chunk=50k, threshold=20k, janelas),
+% variáveis independentes, dependentes e constantes
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+% Hardware (Desktop i7-14700 28T vs Laptop i7-11370H 8T), SO, RAM, versões JDK e .NET,
+% protocolo (5 warm-ups, 30 runs baralhados, justificação de N=30)
+
+\section{Results}
+\label{sec:results}
+% Justificação não-paramétrica (Shapiro-Wilk 65.9% não-normais),
+% inclusão das figuras (\includegraphics{fig1_boxplots_execution_time.pdf}, etc.)
+% e inclusão direta das tabelas geradas:
+% \input{../analysis_output/tables/latex_tables.tex}
+
+\section{Analysis and Discussion}
+\label{sec:discussion}
+% Discussão aprofundada: Java vs C#, refutação parcial de H1 (window overhead do FJ),
+% refutação de H2 (arquitetura híbrida P/E-cores no Desktop vs ausência de thermal drift no Laptop),
+% confirmação de H3 (invariância de throughput entre charsets)
+
+\section{Threats to Validity}
+\label{sec:threats}
+% Paralelismo fixo, arquitetura híbrida sem thread pinning, parâmetros fixos,
+% dependência de TargetIndex, SHA-256 compute-bound puro, ruído de fundo no Windows
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% Respostas explícitas a RQ1, RQ2 e RQ3 + Future Work + Declaração de uso de IA (Secção 6.1)
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
