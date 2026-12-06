@@ -585,15 +585,25 @@ def plot_fig4_overhead_early_exit(sum_df):
                         columns="Pattern", values="Median_ms").reset_index()
         piv["FJ_to_MW_Ratio"] = piv["ForkJoin"] / piv["MasterWorker"]
 
-        for lang, marker, mfc in [("Java", "o", PALETTE["Java"]), ("CSharp", "s", "white")]:
+        for lang, marker, mfc, default_offset in [
+            ("Java", "o", PALETTE["Java"], (4, -9)),
+            ("CSharp", "s", "white", (4, 4)),
+        ]:
             d = piv[piv["Language"] == lang].sort_values("HashesEvaluated")
             ax.scatter(d["HashesEvaluated"], d["FJ_to_MW_Ratio"], s=36, marker=marker,
                        facecolor=mfc, edgecolor=PALETTE[lang], linewidth=1.1, zorder=3)
             for _, row in d.iterrows():
                 short_s = row["Scenario"].split("_")[0]
                 if short_s in ["C01", "C02", "C03", "C05", "C08", "C11"]:
+                    offset = default_offset
+                    if machine == "Laptop" and short_s == "C02" and lang == "CSharp":
+                        offset = (5, -9)
+                    elif machine == "Laptop" and short_s == "C02" and lang == "Java":
+                        offset = (-18, 4)
+                    elif short_s == "C01" and lang == "Java":
+                        offset = (5, -4)
                     ax.annotate(short_s, (row["HashesEvaluated"], row["FJ_to_MW_Ratio"]),
-                                textcoords="offset points", xytext=(3, 2), fontsize=6.5)
+                                textcoords="offset points", xytext=offset, fontsize=6.5)
 
         w_sz = window_sizes[machine]
         ax.axvline(w_sz, color="#555555", linestyle=":", linewidth=1.1)
@@ -629,7 +639,7 @@ def plot_fig5_rq3_charset_length(sum_df):
     ax_space = axes[0]
     charsets = [("BASIC (36)", 36, "#1b9e77", "o"),
                 ("MEDIUM (62)", 62, "#7570b3", "s"),
-                ("COMPLEX (95)", 95, "#e7298a", "^")]
+                ("COMPLEX (89)", 89, "#e7298a", "^")]
     lengths = np.array([4, 5, 6, 7])
     for label, sigma, col, mk in charsets:
         ax_space.plot(lengths, sigma ** lengths, marker=mk, markersize=4, linewidth=1.4, color=col, label=label)
@@ -656,7 +666,7 @@ def plot_fig5_rq3_charset_length(sum_df):
 
     ax_tp.set_xticks(np.arange(len(SCENARIO_ORDER)))
     ax_tp.set_xticklabels([s.split("_")[0] for s in SCENARIO_ORDER], rotation=35)
-    ax_tp.set_xlabel("Scenario (C01–C05: $L=4$; C06–C09: $L=5$; C10–C11: $L=6,7$)")
+    ax_tp.set_xlabel("Scenario\n(C01–C05: $L$=4; C06–C09: $L$=5; C10–C11: $L$=6,7)")
     ax_tp.set_ylabel("Desktop Throughput (MHash/s)")
     ax_tp.set_title("RQ3: Throughput Across Charsets", fontweight="bold", pad=4)
 

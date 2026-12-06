@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{0}
+\begin{thebibliography}{9}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -39,5 +39,118 @@
 \@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
 \@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
 \makeatother
+
+\bibitem[Blumofe and Leiserson(1999)]%
+        {blumofe1999workstealing}
+\bibfield{author}{\bibinfo{person}{Robert~D. Blumofe} {and}
+  \bibinfo{person}{Charles~E. Leiserson}.} \bibinfo{year}{1999}\natexlab{}.
+\newblock \showarticletitle{Scheduling Multithreaded Computations by Work
+  Stealing}.
+\newblock \bibinfo{journal}{\emph{Journal of the ACM (JACM)}}
+  \bibinfo{volume}{46}, \bibinfo{number}{5} (\bibinfo{year}{1999}),
+  \bibinfo{pages}{720--748}.
+\newblock
+\href{https://doi.org/10.1145/324133.324234}{doi:\nolinkurl{10.1145/324133.324234}}
+
+
+\bibitem[D{\"u}rmuth et~al\mbox{.}(2012)]%
+        {durmuth2012ultra}
+\bibfield{author}{\bibinfo{person}{Markus D{\"u}rmuth}, \bibinfo{person}{Tim
+  G{\"u}neysu}, \bibinfo{person}{Markus Kasper}, \bibinfo{person}{Christof
+  Paar}, \bibinfo{person}{Tolga Yalcin}, {and} \bibinfo{person}{Ralf
+  Zimmermann}.} \bibinfo{year}{2012}\natexlab{}.
+\newblock \showarticletitle{Evaluation of Standardized Password-Based Key
+  Derivation against Parallel Processing Platforms}. In
+  \bibinfo{booktitle}{\emph{Computer Security -- ESORICS 2012}}.
+  \bibinfo{publisher}{Springer}, \bibinfo{pages}{716--733}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-33167-1_41}{doi:\nolinkurl{10.1007/978-3-642-33167-1_41}}
+
+
+\bibitem[Fourment and Gillings(2008)]%
+        {fourment2008comparison}
+\bibfield{author}{\bibinfo{person}{Mathieu Fourment} {and}
+  \bibinfo{person}{Michael~R. Gillings}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{A Comparison of Common Programming Languages Used
+  in Bioinformatics}.
+\newblock \bibinfo{journal}{\emph{BMC Bioinformatics}} \bibinfo{volume}{9},
+  \bibinfo{number}{1} (\bibinfo{year}{2008}), \bibinfo{pages}{82}.
+\newblock
+\href{https://doi.org/10.1186/1471-2105-9-82}{doi:\nolinkurl{10.1186/1471-2105-9-82}}
+
+
+\bibitem[Hoefler and Belli(2015)]%
+        {hoefler2015scientific}
+\bibfield{author}{\bibinfo{person}{Torsten Hoefler} {and}
+  \bibinfo{person}{Roberto Belli}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Scientific Benchmarking of Parallel Computing
+  Systems: Twelve Ways to Tell the Masses When Reporting Performance Results}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the International Conference for
+  High Performance Computing, Networking, Storage and Analysis (SC '15)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{pages}{1--12}.
+\newblock
+\href{https://doi.org/10.1145/2807591.2807644}{doi:\nolinkurl{10.1145/2807591.2807644}}
+
+
+\bibitem[Lea(2000)]%
+        {lea2000forkjoin}
+\bibfield{author}{\bibinfo{person}{Doug Lea}.} \bibinfo{year}{2000}\natexlab{}.
+\newblock \showarticletitle{A Java Fork/Join Framework}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the ACM 2000 Conference on Java
+  Grande}} \emph{(\bibinfo{series}{JAVA '00})}. \bibinfo{publisher}{ACM},
+  \bibinfo{pages}{36--43}.
+\newblock
+\href{https://doi.org/10.1145/337449.337465}{doi:\nolinkurl{10.1145/337449.337465}}
+
+
+\bibitem[Marechal(2008)]%
+        {marechal2008advances}
+\bibfield{author}{\bibinfo{person}{Simon Marechal}.}
+  \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Advances in Password Cracking}.
+\newblock \bibinfo{journal}{\emph{Journal in Computer Virology}}
+  \bibinfo{volume}{4}, \bibinfo{number}{1} (\bibinfo{year}{2008}),
+  \bibinfo{pages}{73--81}.
+\newblock
+\href{https://doi.org/10.1007/s11416-007-0064-y}{doi:\nolinkurl{10.1007/s11416-007-0064-y}}
+
+
+\bibitem[Nanz and Furia(2015)]%
+        {nanz2015comparative}
+\bibfield{author}{\bibinfo{person}{Sebastian Nanz} {and}
+  \bibinfo{person}{Carlo~A. Furia}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{A Comparative Study of Programming Languages in
+  Rosetta Code}. In \bibinfo{booktitle}{\emph{Proceedings of the 37th
+  International Conference on Software Engineering (ICSE)}}.
+  \bibinfo{publisher}{IEEE}, \bibinfo{pages}{778--788}.
+\newblock
+\href{https://doi.org/10.1109/ICSE.2015.90}{doi:\nolinkurl{10.1109/ICSE.2015.90}}
+
+
+\bibitem[Romano et~al\mbox{.}(2006)]%
+        {romano2006cliffs}
+\bibfield{author}{\bibinfo{person}{Jeanine Romano}, \bibinfo{person}{Jeffrey~D.
+  Kromrey}, \bibinfo{person}{Jesse Coraggio}, {and} \bibinfo{person}{Jeff
+  Skowronek}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Appropriate Statistics for Ordinal Level Data:
+  Should We Really Be Using t-test and Cohen's d for Evaluating Group
+  Differences on the NSSE and Other Surveys?}
+\newblock \bibinfo{journal}{\emph{Annual Meeting of the Florida Association of
+  Institutional Research}} (\bibinfo{year}{2006}), \bibinfo{pages}{1--33}.
+\newblock
+
+
+\bibitem[Saez et~al\mbox{.}(2010)]%
+        {saez2012operating}
+\bibfield{author}{\bibinfo{person}{Juan~Carlos Saez}, \bibinfo{person}{Manuel
+  Prieto}, \bibinfo{person}{Alexandra Fedorova}, {and} \bibinfo{person}{Sergey
+  Blagodurov}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{A Comprehensive Scheduler for Asymmetric Multicore
+  Systems}. In \bibinfo{booktitle}{\emph{Proceedings of the 5th European
+  Conference on Computer Systems (EuroSys)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{pages}{139--152}.
+\newblock
+\href{https://doi.org/10.1145/1755913.1755929}{doi:\nolinkurl{10.1145/1755913.1755929}}
+
 
 \end{thebibliography}

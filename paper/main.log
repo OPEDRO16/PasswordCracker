@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.12)  3 DEC 2026 19:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.12)  6 DEC 2026 22:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -711,159 +711,163 @@ Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \extratabsurround=\skip82
 \backup@length=\skip83
 \ar@cellbox=\box64
-) (D:\mixtek\tex/latex/preprint\balance.sty
+)
+(D:\mixtek\tex/latex/placeins\placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+(D:\mixtek\tex/latex/preprint\balance.sty
 Package: balance 1999/02/23 4.3 (PWD)
 \oldvsize=\dimen261
 )
-Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 20.
+Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 27.
 
 \c@theorem=\count335
- Excluding comment 'screenonly' Include comment 'printonly'
-Include comment 'anonsuppress'
+ Excluding comment 'screenonly'
+Include comment 'printonly' Include comment 'anonsuppress'
 (D:\mixtek\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count336
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 20.
+LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 27.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
- 20.
+ 27.
 
 (D:\mixtek\tex/latex/newtx\omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 27.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-20.
+27.
  (D:\mixtek\tex/latex/newtx\untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 27.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 27.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 20.
+ 27.
 
 (D:\mixtek\tex/latex/newtx\lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 20.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 27.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 20.
+e 27.
  (D:\mixtek\tex/latex/newtx\lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    ... okay on input line 27.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Trying to load font information for OT1+LinuxLibertineT-TLF
- on input line 20.
+ on input line 27.
  (D:\mixtek\tex/latex/libertine\ot1linuxlibertinet-tlf.fd
 File: OT1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for OT1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 <<ot1.cmap>>
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 <<oml.cmap>>
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 27.
 
  (D:\mixtek\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 20.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 27.
 
 
 (D:\mixtek\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-20.
+27.
  (D:\mixtek\tex/latex/newtx\untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-20.
+27.
 
 (D:\mixtek\tex/latex/newtx\untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-20.
+27.
  (D:\mixtek\tex/latex/newtx\untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.0pt on input line 20.
+(Font)              scaled to size 8.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.0pt on input line 20.
+(Font)              scaled to size 6.0pt on input line 27.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 5.5pt on input line 20.
-LaTeX Info: Command `\dddot' is already robust on input line 20.
-LaTeX Info: Command `\ddddot' is already robust on input line 20.
-LaTeX Info: Redefining \microtypecontext on input line 20.
-Package microtype Info: Applying patch `item' on input line 20.
-Package microtype Info: Applying patch `toc' on input line 20.
-Package microtype Info: Applying patch `eqnum' on input line 20.
-Package microtype Info: Applying patch `footnote' on input line 20.
-Package microtype Info: Applying patch `verbatim' on input line 20.
-LaTeX Info: Redefining \microtypesetup on input line 20.
+(Font)              scaled to size 5.5pt on input line 27.
+LaTeX Info: Command `\dddot' is already robust on input line 27.
+LaTeX Info: Command `\ddddot' is already robust on input line 27.
+LaTeX Info: Redefining \microtypecontext on input line 27.
+Package microtype Info: Applying patch `item' on input line 27.
+Package microtype Info: Applying patch `toc' on input line 27.
+Package microtype Info: Applying patch `eqnum' on input line 27.
+Package microtype Info: Applying patch `footnote' on input line 27.
+Package microtype Info: Applying patch `verbatim' on input line 27.
+LaTeX Info: Redefining \microtypesetup on input line 27.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -878,7 +882,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 20.
+Package hyperref Info: Link coloring OFF on input line 27.
 
 (main.out) (main.out)
 \@outlinefile=\write4
@@ -949,35 +953,35 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 20.74pt on input line 42.
+(Font)              scaled to size 20.74pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 20.74pt on input line 42.
+(Font)              scaled to size 20.74pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 42.
+(Font)              scaled to size 12.0pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 42.
+(Font)              scaled to size 12.0pt on input line 49.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `OML/nxlmi/m/it' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 
 (D:\mixtek\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
@@ -986,35 +990,172 @@ File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.0pt on input line 42.
+(Font)              scaled to size 10.0pt on input line 49.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.3pt on input line 42.
+(Font)              scaled to size 7.3pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.5pt on input line 42.
+(Font)              scaled to size 5.5pt on input line 49.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 10.0pt on input line 48.
+(Font)              scaled to size 10.0pt on input line 55.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 71
+.
+
+(D:\mixtek\tex/latex/inconsolata\t1zi4.fd
+File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
+)
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.0pt on input line 71.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zi4' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \vbox (badness 1122) has occurred while \output is active []
+
+ [1.1{C:/Users/GAMING/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{D:/mixt
+ek/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{D:/mixtek/fonts/enc/dvips/liberti
+ne/lbtn_76gpa5.enc}
+
+{D:/mixtek/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{D:/mixtek/fonts/enc/dvips
+/libertine/lbtn_7grukw.enc}{D:/mixtek/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
+
+Overfull \hbox (4.68091pt too wide) in paragraph at lines 73--74
+[]\T1/LinuxLibertineT-TLF/m/n/10 (-20) Building on these stud-ies, I di-rectly 
+com-pare Mas-ter/Worker
+ []
+
+
+Overfull \hbox (14.38765pt too wide) in paragraph at lines 82--83
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) tive through-put ($[]$), and rel-a-tive di
+s-per-sion ($[]\LMS/ntxsy/m/n/10 ù[]$
+ []
+
+
+Overfull \hbox (7.03313pt too wide) in paragraph at lines 101--102
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) cor-re-la-tion ($\OML/nxlmi/m/it/10 r$\T1/
+LinuxLibertineT-TLF/m/n/10 (-20) ) for Mas-ter/Worker vs. Fork/Join, Mann-Whitn
+ey
+ []
+
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 7.0pt on input line 110.
+[2.2]
+<../analysis_output/figures/fig4_forkjoin_overhead_windows.pdf, id=135, 515.319
+76pt x 246.62715pt>
+File: ../analysis_output/figures/fig4_forkjoin_overhead_windows.pdf Graphic fil
+e (type pdf)
+<use ../analysis_output/figures/fig4_forkjoin_overhead_windows.pdf>
+Package pdftex.def Info: ../analysis_output/figures/fig4_forkjoin_overhead_wind
+ows.pdf  used on input line 113.
+(pdftex.def)             Requested size: 240.94499pt x 115.31265pt.
+
+
+Class acmart Warning: A possible image without description on input line 116.
+
+<../analysis_output/figures/fig5_rq3_charset_length_scaling.pdf, id=136, 518.16
+113pt x 255.42326pt>
+File: ../analysis_output/figures/fig5_rq3_charset_length_scaling.pdf Graphic fi
+le (type pdf)
+<use ../analysis_output/figures/fig5_rq3_charset_length_scaling.pdf>
+Package pdftex.def Info: ../analysis_output/figures/fig5_rq3_charset_length_sca
+ling.pdf  used on input line 120.
+(pdftex.def)             Requested size: 240.94499pt x 118.77058pt.
+
+Class acmart Warning: A possible image without description on input line 123.
+
+
+Underfull \vbox (badness 6316) has occurred while \output is active []
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- (main.bbl
+ [3.3 <../analysis_output/figures/fig4_forkjoin_overhead_windows.pdf> <../analy
+sis_output/figures/fig5_rq3_charset_length_scaling.pdf>]
+Overfull \hbox (5.784pt too wide) in paragraph at lines 156--157
+\T1/LinuxLibertineT-TLF/m/n/10 (-20) This study eval-u-ated Se-quen-tial, Mas-t
+er/Worker, and Fork/Join
+ []
 
-Package natbib Warning: Empty `thebibliography' environment on input line 43.
+<../analysis_output/figures/fig1_boxplots_execution_time.pdf, id=356, 517.7645p
+t x 341.92317pt>
+File: ../analysis_output/figures/fig1_boxplots_execution_time.pdf Graphic file 
+(type pdf)
+<use ../analysis_output/figures/fig1_boxplots_execution_time.pdf>
+Package pdftex.def Info: ../analysis_output/figures/fig1_boxplots_execution_tim
+e.pdf  used on input line 174.
+(pdftex.def)             Requested size: 414.8335pt x 273.95107pt.
+
+Class acmart Warning: A possible image without description on input line 177.
+
+<../analysis_output/figures/fig2_speedup_efficiency_curves.pdf, id=357, 515.872
+85pt x 352.62416pt>
+File: ../analysis_output/figures/fig2_speedup_efficiency_curves.pdf Graphic fil
+e (type pdf)
+<use ../analysis_output/figures/fig2_speedup_efficiency_curves.pdf>
+Package pdftex.def Info: ../analysis_output/figures/fig2_speedup_efficiency_cur
+ves.pdf  used on input line 181.
+(pdftex.def)             Requested size: 414.8335pt x 283.57399pt.
+
+Class acmart Warning: A possible image without description on input line 184.
+
+(../analysis_output/tables/latex_tables.tex
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
+(Font)              scaled to size 7.0pt on input line 11.
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 7.0pt on input line 14.
+) [4.4] [5.5 <../analysis_output/figures/fig1_boxplots_execution_time.pdf> <../
+analysis_output/figures/fig2_speedup_efficiency_curves.pdf>] [6.6] (main.bbl
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 8.0pt on input line 49.
+LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
+n input line 53.
+
+(D:\mixtek\tex/latex/libertine\t1linuxbiolinumt-tlf.fd
+File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
+uxBiolinumT-TLF.
+)
+LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 53.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 )
+
+Class acmart Warning: Some images may lack descriptions.
+(acmart)              ACM is committed to complying with the upcoming US ADA ht
+tps://accessiblyapp.com/accessibility-compliance/ada/ and European Accessibilit
+y Act (EAA) https://accessiblyapp.com/accessibility-compliance/eaa/ regulations
+ by actively working to ensure our publications and application services are ac
+cessible to individuals with disabilities, adhering to the WCAG guidelines to p
+rovide a seamless experience for all users, and regularly reviewing our accessi
+bility practices to maintain compliance with evolving standards. 
+(acmart)              To this end, we strongly encourage our authors to provide
+ alternative text and captions for images and multimedia content. It is also im
+portant to optimize color contrast for the visually impaired. Taking these impo
+rtant steps when creating your papers will ensure that the widest possible audi
+ence can ingest your work..
+
+
+Class acmart Warning: ACM keywords are mandatory for papers over two pages.
+
 
 Class acmart Warning: ACM reference format is mandatory 
 (acmart)              for papers over one page. 
@@ -1022,51 +1163,43 @@ Class acmart Warning: ACM reference format is mandatory
 (acmart)              \settopmatter command..
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-Package balance Warning: You have called \balance in second column
-(balance)                Columns might not be balanced.
-
-[1.1{C:/Users/GAMING/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{D:/mixte
-k/fonts/enc/dvips/libertine/lbtn_nh77jq.enc}{D:/mixtek/fonts/enc/dvips/libertin
-e/lbtn_76gpa5.enc}
-
-{D:/mixtek/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}{D:/mixtek/fonts/enc/dvips
-/libertine/lbtn_7grukw.enc}]
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 103.
+Class acmart Warning: CCS concepts are mandatory for papers over two pages.
 
 (D:\mixtek\tex/generic/stringenc\se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (D:\mixtek\tex/generic/stringenc\se-utf8.def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [2.2] (main.aux)
+) [7.7
+
+{D:/mixtek/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}] (main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 40DA21ABCD2CADD23316E2C84A0270F0;1820.
+(rerunfilecheck)             Checksum: 4048967631F8435FB3450676E04DC561;3870.
  ) 
 Here is how much of TeX's memory you used:
- 20988 strings out of 467392
- 330330 string characters out of 5422540
- 836190 words of memory out of 5000000
- 49616 multiletter control sequences out of 15000+600000
- 729773 words of font info for 230 fonts, out of 8000000 for 9000
+ 21467 strings out of 467392
+ 343301 string characters out of 5422540
+ 866423 words of memory out of 5000000
+ 49838 multiletter control sequences out of 15000+600000
+ 766164 words of font info for 368 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
- 89i,11n,131p,1003b,614s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/mixtek/fonts/type1/public/newtx/LibertineMathMI.pfb><D:/mixtek/fonts/type
-1/public/newtx/LibertineMathMI7.pfb><D:/mixtek/fonts/type1/public/libertine/Lin
-LibertineT.pfb><D:/mixtek/fonts/type1/public/libertine/LinLibertineTB.pfb><D:/m
-ixtek/fonts/type1/public/libertine/LinLibertineTI.pfb><D:/mixtek/fonts/type1/pu
-blic/newtx/txmiaX.pfb><D:/mixtek/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (2 pages, 295768 bytes).
+ 89i,12n,131p,1021b,616s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/mixtek/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><D:/mixtek/fon
+ts/type1/public/newtx/LibertineMathMI.pfb><D:/mixtek/fonts/type1/public/newtx/L
+ibertineMathMI7.pfb><D:/mixtek/fonts/type1/public/newtx/LibertineMathRM.pfb><D:
+/mixtek/fonts/type1/public/libertine/LinBiolinumT.pfb><D:/mixtek/fonts/type1/pu
+blic/libertine/LinLibertineT.pfb><D:/mixtek/fonts/type1/public/libertine/LinLib
+ertineTB.pfb><D:/mixtek/fonts/type1/public/libertine/LinLibertineTI.pfb><D:/mix
+tek/fonts/type1/public/newtx/NewTXMI.pfb><D:/mixtek/fonts/type1/public/newtx/Ne
+wTXMI7.pfb><D:/mixtek/fonts/type1/public/newtx/txmiaX.pfb><D:/mixtek/fonts/type
+1/public/newtx/txsys.pfb>
+Output written on main.pdf (7 pages, 617566 bytes).
 PDF statistics:
- 120 PDF objects out of 1000 (max. 8388607)
- 18 named destinations out of 1000 (max. 500000)
- 45177 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 705 PDF objects out of 1000 (max. 8388607)
+ 47 named destinations out of 1000 (max. 500000)
+ 70853 words of extra memory for PDF output out of 74296 (max. 10000000)
 
