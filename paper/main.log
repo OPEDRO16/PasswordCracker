@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.12)  6 DEC 2026 22:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.12)  7 DEC 2026 10:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1085,7 +1085,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3.3 <../analysis_output/figures/fig4_forkjoin_overhead_windows.pdf> <../analy
 sis_output/figures/fig5_rq3_charset_length_scaling.pdf>]
-Overfull \hbox (5.784pt too wide) in paragraph at lines 156--157
+Overfull \hbox (5.784pt too wide) in paragraph at lines 157--158
 \T1/LinuxLibertineT-TLF/m/n/10 (-20) This study eval-u-ated Se-quen-tial, Mas-t
 er/Worker, and Fork/Join
  []
@@ -1096,10 +1096,10 @@ File: ../analysis_output/figures/fig1_boxplots_execution_time.pdf Graphic file
 (type pdf)
 <use ../analysis_output/figures/fig1_boxplots_execution_time.pdf>
 Package pdftex.def Info: ../analysis_output/figures/fig1_boxplots_execution_tim
-e.pdf  used on input line 174.
+e.pdf  used on input line 175.
 (pdftex.def)             Requested size: 414.8335pt x 273.95107pt.
 
-Class acmart Warning: A possible image without description on input line 177.
+Class acmart Warning: A possible image without description on input line 178.
 
 <../analysis_output/figures/fig2_speedup_efficiency_curves.pdf, id=357, 515.872
 85pt x 352.62416pt>
@@ -1107,10 +1107,10 @@ File: ../analysis_output/figures/fig2_speedup_efficiency_curves.pdf Graphic fil
 e (type pdf)
 <use ../analysis_output/figures/fig2_speedup_efficiency_curves.pdf>
 Package pdftex.def Info: ../analysis_output/figures/fig2_speedup_efficiency_cur
-ves.pdf  used on input line 181.
+ves.pdf  used on input line 182.
 (pdftex.def)             Requested size: 414.8335pt x 283.57399pt.
 
-Class acmart Warning: A possible image without description on input line 184.
+Class acmart Warning: A possible image without description on input line 185.
 
 (../analysis_output/tables/latex_tables.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
@@ -1181,11 +1181,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 4048967631F8435FB3450676E04DC561;3870.
  ) 
 Here is how much of TeX's memory you used:
- 21467 strings out of 467392
- 343301 string characters out of 5422540
+ 21468 strings out of 467392
+ 343331 string characters out of 5422540
  866423 words of memory out of 5000000
  49838 multiletter control sequences out of 15000+600000
- 766164 words of font info for 368 fonts, out of 8000000 for 9000
+ 766327 words of font info for 369 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
  89i,12n,131p,1021b,616s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <D:/mixtek/fonts/type1/public/inconsolata/Inconsolata-zi4r.pfb><D:/mixtek/fon
@@ -1197,7 +1197,7 @@ ertineTB.pfb><D:/mixtek/fonts/type1/public/libertine/LinLibertineTI.pfb><D:/mix
 tek/fonts/type1/public/newtx/NewTXMI.pfb><D:/mixtek/fonts/type1/public/newtx/Ne
 wTXMI7.pfb><D:/mixtek/fonts/type1/public/newtx/txmiaX.pfb><D:/mixtek/fonts/type
 1/public/newtx/txsys.pfb>
-Output written on main.pdf (7 pages, 617566 bytes).
+Output written on main.pdf (7 pages, 618068 bytes).
 PDF statistics:
  705 PDF objects out of 1000 (max. 8388607)
  47 named destinations out of 1000 (max. 500000)
